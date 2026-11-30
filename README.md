@@ -62,14 +62,13 @@ Klucz powstaje na https://web3forms.com po podaniu adresu **biuro.relich@gmail.c
 
 Adres `/testy` nie jest w menu strony. Hasło to sekret `TESTY_PASSWORD`, nie plik w repozytorium. Lokalnie skopiuj `.env.example` do `.env` (placeholder `zmien-mnie`).
 
-Aparaty i protokoły na Cloudflare trzyma D1 `TESTY_DB`. Blok w `wrangler.toml` jest zakomentowany, żeby deploy formularza przeszedł zanim baza powstanie. Utworzenie:
+Aparaty i protokoły na Cloudflare trzyma D1 `TESTY_DB` (`michal-relich-testy`). Identyfikator bazy jest w `wrangler.toml`. Hasło:
 
 ```bash
 printf '%s' "$TESTY_PASSWORD" | npx wrangler secret put TESTY_PASSWORD
-npx wrangler d1 create michal-relich-testy
 ```
 
-Wklej `database_id` do `wrangler.toml`, usuń `#` przy bloku D1 i wdróż jeszcze raz. Tabela utworzy się przy pierwszym zapisie; można też wykonać `npx wrangler d1 migrations apply michal-relich-testy --remote`.
+Tabele powstają przy pierwszym zapisie aparatu. `wrangler d1 migrations apply` nie jest potrzebne.
 
 ## Stack
 

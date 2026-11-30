@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { DatabaseSync } from "node:sqlite";
 import { handleTesty } from "./testy.js";
-import { memoryRepository } from "./testy-store.js";
+import { d1Repository, memoryRepository } from "./testy-store.js";
 import { domyslneOpcje, domyslnyOkres, polaProtokolu } from "../src/testy/katalog.js";
 import { wstawPropozycje } from "../src/testy/ocena.js";
 
@@ -38,6 +39,55 @@ function pustyProtokol(aparatId, modul) {
   for (const pole of polaProtokolu(modul, opcje, okres)) pola[pole.id] = { w: "", p: false };
   return { aparatId, okres, dataBadania: "2026-11-30", opcje, pola, status: "pusty", osoba: "", uwagi: "" };
 }
+
+function pustaBazaD1() {
+  const db = new DatabaseSync(":memory:");
+  function statement(sql, params = []) {
+    return {
+      bind(...next) {
+        return statement(sql, next);
+      },
+      async run() {
+        db.prepare(sql).run(...params);
+        return { success: true };
+      },
+      async first() {
+        return db.prepare(sql).get(...params) ?? null;
+      },
+      async all() {
+        return { results: db.prepare(sql).all(...params) };
+      },
+    };
+  }
+  return {
+    prepare(sql) {
+      return statement(sql);
+    },
+    async batch(statements) {
+      const wyniki = [];
+      for (const stmt of statements) wyniki.push(await stmt.run());
+      return wyniki;
+    },
+  };
+}
+
+test("pierwszy zapis aparatu zakłada tabele bez migrations apply", async () => {
+  const baza = pustaBazaD1();
+  await assert.rejects(() => baza.prepare("SELECT id FROM aparaty").all(), /no such table/);
+  const call = klient(d1Repository(baza));
+  const sesja = await call("/api/testy/sesja", { method: "POST", body: { haslo: env.TESTY_PASSWORD } });
+  assert.equal(sesja.status, 200);
+  const zapis = await call("/api/testy/aparaty", {
+    method: "POST",
+    body: { placowka: "Pracownia testowa", model: "Model przykładowy", numer: "SN-1", modul: "rtg-analog" },
+  });
+  assert.equal(zapis.status, 201);
+  assert.equal(zapis.data.aparat.placowka, "Pracownia testowa");
+  const lista = await call("/api/testy/aparaty");
+  assert.equal(lista.status, 200);
+  assert.equal(lista.data.aparaty.length, 1);
+  assert.equal(lista.data.aparaty[0].numer, "SN-1");
+});
 
 test("hasło zostaje w środowisku, a puste protokoły i historia są prywatne", async () => {
   const repo = memoryRepository();

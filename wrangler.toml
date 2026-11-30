@@ -7,11 +7,10 @@ directory = "./dist"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
 
-# Aparaty i protokoły: D1. Zostaw blok zakomentowany, dopóki baza nie istnieje,
-# inaczej wrangler deploy formularza kontaktowego zostanie odrzucony.
-# Po `npx wrangler d1 create michal-relich-testy` wklej database_id i usuń #.
-# [[d1_databases]]
-# binding = "TESTY_DB"
-# database_name = "michal-relich-testy"
-# database_id = "WKLEJ_ID"
-# migrations_dir = "migrations"
+# Aparaty i protokoły. database_id nie jest sekretem.
+# Worker zakłada tabele przy pierwszym zapisie; migrations apply nie jest wymagane.
+[[d1_databases]]
+binding = "TESTY_DB"
+database_name = "michal-relich-testy"
+database_id = "f6a9d797-60b3-4c7d-8f06-c32098bc6d18"
+migrations_dir = "migrations"
