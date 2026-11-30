@@ -15,6 +15,7 @@ import {
 const app = document.querySelector("#app");
 const fontRegular = fetch("/fonts/LiberationSerif-Regular.ttf").then((response) => response.arrayBuffer());
 const fontBold = fetch("/fonts/LiberationSerif-Bold.ttf").then((response) => response.arrayBuffer());
+const logoMono = fetch("/logo-dawkomierz-mono.png").then((response) => response.arrayBuffer());
 
 const state = {
   sesja: false,
@@ -555,6 +556,7 @@ async function pobierzPdf() {
   const bytes = await buildPdf({
     fontRegular: await fontRegular,
     fontBold: await fontBold,
+    logo: await logoMono,
     protokol: {
       status: "zatwierdzony",
       modulNazwa: modul.nazwa,

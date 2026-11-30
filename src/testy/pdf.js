@@ -31,7 +31,7 @@ function ocenaTekst(pole, wartosc) {
   return wynik ? "spełnia" : "poza kryterium";
 }
 
-export async function buildPdf({ fontRegular, fontBold, protokol }) {
+export async function buildPdf({ fontRegular, fontBold, logo, protokol }) {
   if (protokol.status !== "zatwierdzony") {
     throw new Error("PDF do podpisu jest dostępny po zatwierdzeniu wyniku pomiaru.");
   }
@@ -72,6 +72,15 @@ export async function buildPdf({ fontRegular, fontBold, protokol }) {
       y -= size + 2;
     }
     y -= gap;
+  }
+
+  if (logo) {
+    const image = await doc.embedPng(logo);
+    const logoHeight = 32;
+    const logoWidth = (image.width / image.height) * logoHeight;
+    ensure(logoHeight + 8);
+    page.drawImage(image, { x: MARGIN, y: y - logoHeight, width: logoWidth, height: logoHeight });
+    y -= logoHeight + 10;
   }
 
   text("PROTOKÓŁ TESTÓW PODSTAWOWYCH", { font: bold, size: 14, gap: 8 });

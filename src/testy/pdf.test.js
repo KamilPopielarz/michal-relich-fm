@@ -7,6 +7,7 @@ import { wstawPropozycje } from "./ocena.js";
 
 const fontRegular = readFileSync(new URL("../../public/fonts/LiberationSerif-Regular.ttf", import.meta.url));
 const fontBold = readFileSync(new URL("../../public/fonts/LiberationSerif-Bold.ttf", import.meta.url));
+const logo = readFileSync(new URL("../../public/logo-dawkomierz-mono.png", import.meta.url));
 
 test("PDF do podpisu jest zwykłym plikiem bez słownika podpisu", async () => {
   const pola = polaProtokolu("stoma", {}, "miesiac");
@@ -34,6 +35,7 @@ test("PDF do podpisu jest zwykłym plikiem bez słownika podpisu", async () => {
   const bytes = await buildPdf({
     fontRegular,
     fontBold,
+    logo,
     protokol: {
       status: "zatwierdzony",
       modulNazwa: "Stomatologia: wewnątrzustne, pantomografia, cefalometria",
@@ -52,4 +54,10 @@ test("PDF do podpisu jest zwykłym plikiem bez słownika podpisu", async () => {
   assert.equal(raw.startsWith("%PDF"), true);
   assert.equal(raw.includes("/Sig"), false);
   assert.equal(raw.includes("/ByteRange"), false);
+  assert.match(raw, /\/Subtype\s*\/Image/);
+
+  const html = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+  const img = html.match(/<img[^>]*logo-dawkomierz\.png[^>]*>/);
+  assert.ok(img);
+  assert.equal(/Fizyk medyczny/i.test(img[0]), false);
 });
