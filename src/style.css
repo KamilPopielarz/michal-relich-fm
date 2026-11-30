@@ -271,6 +271,94 @@ textarea[aria-invalid="true"] {
   @apply text-[#e7b4a6];
 }
 
+.map-band {
+  background: #0c1116;
+}
+
+.poland {
+  position: relative;
+  max-width: 26rem;
+  margin-inline: auto;
+}
+
+.poland svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pin {
+  position: absolute;
+  width: 1.35rem;
+  height: 1.35rem;
+  transform: translate(-50%, -50%);
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.pin__dot {
+  display: block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0.4rem;
+  border-radius: 999px;
+  background: var(--color-copper);
+  box-shadow: 0 0 0 4px rgb(224 176 122 / 0.22);
+}
+
+.pin.is-on .pin__dot,
+.pin:hover .pin__dot,
+.pin:focus-visible .pin__dot {
+  box-shadow: 0 0 0 7px rgb(224 176 122 / 0.38);
+}
+
+.pin__name {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% - 0.1rem);
+  z-index: 2;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 1px solid var(--color-copper);
+  background: #10161b;
+  color: var(--color-ink);
+  padding: 0.12rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.pin--below .pin__name {
+  bottom: auto;
+  top: calc(100% - 0.1rem);
+}
+
+.pin--south .pin__name {
+  left: calc(100% + 0.15rem);
+  bottom: auto;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.pin.is-on .pin__name,
+.pin:hover .pin__name,
+.pin:focus-visible .pin__name {
+  opacity: 1;
+}
+
+.city {
+  @apply cursor-pointer rounded-full border border-line bg-transparent px-3 py-1.5 text-[0.82rem] font-semibold text-ink-soft transition;
+}
+
+.city:hover,
+.city.is-on {
+  @apply border-copper bg-copper/15 text-copper;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

@@ -64,5 +64,5 @@ Vite · Tailwind CSS v4 · Fraunces + Sora
 Kadrowane i przyciemnione pod ciemny motyw. Licencja zdjęcia, nie całej strony.
 
 - Hero: Yu tptw — Siemens MAGNETOM Skyra, Taiwan Mind & Brain Imaging Center. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). [Plik](https://commons.wikimedia.org/wiki/File:Siemens_MAGNETOM_Skyra_3_Tesla_at_Taiwan_Mind_%26_Brain_Imaging_Center_20241120.jpg).
-- Sala w sekcji „O mnie”: Tomáš Vendiš. [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). [Plik](https://commons.wikimedia.org/wiki/File:3TMRI.jpg).
 - Pasek nad zakładkami oferty to schemat zakresu (bez zdjęcia).
+- Mapa miast: własny obrys Polski (Natural Earth) i pinezki miast, bez nazw szpitali.

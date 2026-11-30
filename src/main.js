@@ -109,7 +109,7 @@ window.addEventListener("hashchange", openFromHash);
 if (tabIds.has(location.hash.replace("#", ""))) openFromHash();
 
 const navLinks = [...document.querySelectorAll("[data-nav]")];
-const spyTargets = ["uslugi", "wspolpraca", "o-mnie", "kontakt"]
+const spyTargets = ["uslugi", "wspolpraca", "o-mnie", "mapa", "kontakt"]
   .map((id) => document.getElementById(id))
   .filter(Boolean);
 
@@ -133,6 +133,29 @@ function markCurrent() {
 
 markCurrent();
 window.addEventListener("scroll", markCurrent, { passive: true });
+
+const pins = [...document.querySelectorAll(".pin")];
+const cityChips = [...document.querySelectorAll(".city")];
+
+function selectCity(name) {
+  pins.forEach((pin) => {
+    const on = pin.dataset.city === name;
+    pin.classList.toggle("is-on", on);
+    pin.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  cityChips.forEach((chip) => {
+    const on = chip.dataset.city === name;
+    chip.classList.toggle("is-on", on);
+    chip.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+[...pins, ...cityChips].forEach((control) => {
+  control.setAttribute("aria-pressed", "false");
+  control.addEventListener("mouseenter", () => selectCity(control.dataset.city));
+  control.addEventListener("focus", () => selectCity(control.dataset.city));
+  control.addEventListener("click", () => selectCity(control.dataset.city));
+});
 
 document.querySelectorAll("[data-topic]").forEach((button) => {
   button.addEventListener("click", () => {
