@@ -57,4 +57,12 @@ Domyślnie mailto. Formspree / Web3Forms: `window.CONTACT_ENDPOINT` (+ opcjonaln
 
 ## Stack
 
-Vite · Tailwind CSS v4 · Fraunces + Sora · zdjęcia Pexels (radiologia)
+Vite · Tailwind CSS v4 · Fraunces + Sora
+
+## Zdjęcia
+
+Kadrowane i przyciemnione pod ciemny motyw. Licencja zdjęcia, nie całej strony.
+
+- Hero: Yu tptw — Siemens MAGNETOM Skyra, Taiwan Mind & Brain Imaging Center. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). [Plik](https://commons.wikimedia.org/wiki/File:Siemens_MAGNETOM_Skyra_3_Tesla_at_Taiwan_Mind_%26_Brain_Imaging_Center_20241120.jpg).
+- Zdjęcie przy ofercie: Sergei.Verzilin — MRI 1.5 T. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0). [Plik](https://commons.wikimedia.org/wiki/File:MRI_1.5_Tesla.jpg).
+- Sala w sekcji „O mnie”: Tomáš Vendiš. [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0). [Plik](https://commons.wikimedia.org/wiki/File:3TMRI.jpg).
