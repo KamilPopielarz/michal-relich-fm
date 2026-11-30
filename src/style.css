@@ -204,20 +204,27 @@
 }
 
 .offer-tab {
-  @apply relative cursor-pointer border-0 bg-transparent px-0 py-3 text-left text-[0.95rem] font-semibold text-muted transition;
+  @apply relative cursor-pointer rounded-t-lg border-0 bg-transparent px-3 py-3 text-left text-[0.95rem] font-semibold text-ink-soft transition;
 }
 
 .offer-tab:hover {
-  @apply text-ink;
+  @apply bg-white/6 text-ink;
 }
 
-.offer-tab[aria-selected="true"] {
-  @apply text-ink;
-}
-
-.offer-tab[aria-selected="true"]::after {
+.offer-tab:hover::after {
   content: "";
-  @apply absolute right-0 bottom-0 left-0 h-0.5 bg-copper;
+  @apply absolute right-3 bottom-0 left-3 h-0.5 bg-ink-soft;
+}
+
+.offer-tab[aria-selected="true"],
+.offer-tab[aria-selected="true"]:hover {
+  @apply bg-copper/15 text-copper;
+}
+
+.offer-tab[aria-selected="true"]::after,
+.offer-tab[aria-selected="true"]:hover::after {
+  content: "";
+  @apply absolute right-3 bottom-0 left-3 h-[3px] bg-copper;
 }
 
 .offer-panel[hidden] {
