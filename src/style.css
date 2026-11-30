@@ -287,75 +287,32 @@ textarea[aria-invalid="true"] {
   height: auto;
 }
 
-.pin {
-  position: absolute;
-  width: 1.35rem;
-  height: 1.35rem;
-  transform: translate(-50%, -50%);
-  border: 0;
-  background: transparent;
-  padding: 0;
+.voi {
+  fill: #182228;
+  stroke: #3a4a52;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+}
+
+.voi--cover {
+  fill: rgb(224 176 122 / 0.72);
+  stroke: #f0d2ae;
   cursor: pointer;
 }
 
-.pin__dot {
-  display: block;
-  width: 0.55rem;
-  height: 0.55rem;
-  margin: 0.4rem;
-  border-radius: 999px;
-  background: var(--color-copper);
-  box-shadow: 0 0 0 4px rgb(224 176 122 / 0.22);
+.voi--cover.is-on,
+.voi--cover:hover,
+.voi--cover:focus-visible {
+  fill: #e0b07a;
+  outline: none;
 }
 
-.pin.is-on .pin__dot,
-.pin:hover .pin__dot,
-.pin:focus-visible .pin__dot {
-  box-shadow: 0 0 0 7px rgb(224 176 122 / 0.38);
-}
-
-.pin__name {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% - 0.1rem);
-  z-index: 2;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  border-radius: 999px;
-  border: 1px solid var(--color-copper);
-  background: #10161b;
-  color: var(--color-ink);
-  padding: 0.12rem 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.pin--below .pin__name {
-  bottom: auto;
-  top: calc(100% - 0.1rem);
-}
-
-.pin--south .pin__name {
-  left: calc(100% + 0.15rem);
-  bottom: auto;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.pin.is-on .pin__name,
-.pin:hover .pin__name,
-.pin:focus-visible .pin__name {
-  opacity: 1;
-}
-
-.city {
+.region {
   @apply cursor-pointer rounded-full border border-line bg-transparent px-3 py-1.5 text-[0.82rem] font-semibold text-ink-soft transition;
 }
 
-.city:hover,
-.city.is-on {
+.region:hover,
+.region.is-on {
   @apply border-copper bg-copper/15 text-copper;
 }
 

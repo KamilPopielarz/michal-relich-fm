@@ -134,27 +134,21 @@ function markCurrent() {
 markCurrent();
 window.addEventListener("scroll", markCurrent, { passive: true });
 
-const pins = [...document.querySelectorAll(".pin")];
-const cityChips = [...document.querySelectorAll(".city")];
+const regions = [...document.querySelectorAll("[data-voi]")];
 
-function selectCity(name) {
-  pins.forEach((pin) => {
-    const on = pin.dataset.city === name;
-    pin.classList.toggle("is-on", on);
-    pin.setAttribute("aria-pressed", on ? "true" : "false");
-  });
-  cityChips.forEach((chip) => {
-    const on = chip.dataset.city === name;
-    chip.classList.toggle("is-on", on);
-    chip.setAttribute("aria-pressed", on ? "true" : "false");
+function selectRegion(name) {
+  regions.forEach((item) => {
+    const on = item.dataset.voi === name;
+    item.classList.toggle("is-on", on);
+    if (item.tagName === "BUTTON") item.setAttribute("aria-pressed", on ? "true" : "false");
   });
 }
 
-[...pins, ...cityChips].forEach((control) => {
-  control.setAttribute("aria-pressed", "false");
-  control.addEventListener("mouseenter", () => selectCity(control.dataset.city));
-  control.addEventListener("focus", () => selectCity(control.dataset.city));
-  control.addEventListener("click", () => selectCity(control.dataset.city));
+regions.forEach((item) => {
+  if (item.tagName === "BUTTON") item.setAttribute("aria-pressed", "false");
+  item.addEventListener("mouseenter", () => selectRegion(item.dataset.voi));
+  item.addEventListener("focus", () => selectRegion(item.dataset.voi));
+  item.addEventListener("click", () => selectRegion(item.dataset.voi));
 });
 
 document.querySelectorAll("[data-topic]").forEach((button) => {
