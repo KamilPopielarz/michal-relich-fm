@@ -134,21 +134,48 @@ function markCurrent() {
 markCurrent();
 window.addEventListener("scroll", markCurrent, { passive: true });
 
-const regions = [...document.querySelectorAll("[data-voi]")];
+const regions = [...document.querySelectorAll(".voi[data-voi]")];
+const mapTip = document.querySelector("#map-tip");
+const mapTipName = mapTip?.querySelector(".map-tip__name");
+const mapTipText = mapTip?.querySelector(".map-tip__text");
+const mapFrame = document.querySelector("#poland-map");
 
-function selectRegion(name) {
-  regions.forEach((item) => {
-    const on = item.dataset.voi === name;
-    item.classList.toggle("is-on", on);
-    if (item.tagName === "BUTTON") item.setAttribute("aria-pressed", on ? "true" : "false");
-  });
+function placeTip(region) {
+  if (!mapTip || !mapFrame) return;
+  const frame = mapFrame.getBoundingClientRect();
+  const box = region.getBoundingClientRect();
+  const tipBox = mapTip.getBoundingClientRect();
+  let left = box.left + box.width / 2 - frame.left - tipBox.width / 2;
+  let top = box.top - frame.top - tipBox.height - 10;
+  if (top < 8) top = box.bottom - frame.top + 10;
+  left = Math.max(8, Math.min(left, frame.width - tipBox.width - 8));
+  mapTip.style.left = `${left}px`;
+  mapTip.style.top = `${top}px`;
 }
 
-regions.forEach((item) => {
-  if (item.tagName === "BUTTON") item.setAttribute("aria-pressed", "false");
-  item.addEventListener("mouseenter", () => selectRegion(item.dataset.voi));
-  item.addEventListener("focus", () => selectRegion(item.dataset.voi));
-  item.addEventListener("click", () => selectRegion(item.dataset.voi));
+function showRegion(region) {
+  regions.forEach((item) => item.classList.toggle("is-on", item === region));
+  if (!mapTip || !mapTipName || !mapTipText) return;
+  const name = region.dataset.voi;
+  mapTipName.textContent = name.charAt(0).toUpperCase() + name.slice(1);
+  mapTipText.textContent =
+    name === "podkarpackie"
+      ? "Wynagrodzenie jest wyższe ze względu na dojazd."
+      : "Usługi są dostępne.";
+  mapTip.hidden = false;
+  placeTip(region);
+}
+
+function hideRegion() {
+  regions.forEach((item) => item.classList.remove("is-on"));
+  if (mapTip) mapTip.hidden = true;
+}
+
+regions.forEach((region) => {
+  region.addEventListener("pointerenter", () => showRegion(region));
+  region.addEventListener("pointerleave", hideRegion);
+  region.addEventListener("focus", () => showRegion(region));
+  region.addEventListener("blur", hideRegion);
 });
 
 document.querySelectorAll("[data-topic]").forEach((button) => {

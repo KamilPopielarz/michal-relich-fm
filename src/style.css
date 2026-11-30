@@ -284,7 +284,7 @@ textarea[aria-invalid="true"] {
 
 .poland {
   position: relative;
-  max-width: 26rem;
+  max-width: 34rem;
   margin-inline: auto;
 }
 
@@ -314,13 +314,48 @@ textarea[aria-invalid="true"] {
   outline: none;
 }
 
-.region {
-  @apply cursor-pointer rounded-full border border-line bg-transparent px-3 py-1.5 text-[0.82rem] font-semibold text-ink-soft transition;
+.voi--travel {
+  fill: rgb(143 212 206 / 0.78);
+  stroke: #d7f3f0;
+  cursor: pointer;
 }
 
-.region:hover,
-.region.is-on {
-  @apply border-copper bg-copper/15 text-copper;
+.voi--travel.is-on,
+.voi--travel:hover,
+.voi--travel:focus-visible {
+  fill: #8fd4ce;
+  outline: none;
+}
+
+.map-tip {
+  position: absolute;
+  z-index: 2;
+  display: grid;
+  gap: 0.2rem;
+  max-width: 16rem;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: #10161b;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.4);
+  pointer-events: none;
+}
+
+.map-tip[hidden] {
+  display: none;
+}
+
+.map-tip__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.map-tip__text {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--color-ink-soft);
 }
 
 @media (prefers-reduced-motion: reduce) {
