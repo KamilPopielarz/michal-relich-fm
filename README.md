@@ -35,11 +35,11 @@ npm run preview
 Build: `npm run build` → `dist`.
 
 - **Build command:** `npm run build`
-- **Deploy command:** `printf '%s' "$WEB3FORMS_ACCESS_KEY" | npx wrangler secret put WEB3FORMS_ACCESS_KEY && npx wrangler deploy`
+- **Deploy command:** `npx wrangler deploy`
 - **Production branch:** `main`
 - Szczegółowa instrukcja PL: w Project store → `docs/cloudflare-pages.md`
 
-Deploy wgrywa `dist` i Workera z `worker/index.js`. Worker serwuje pliki statyczne i przyjmuje `POST /api/kontakt`. Przed wdrożeniem ta sama komenda kopiuje zmienną builda `WEB3FORMS_ACCESS_KEY` do sekretu Workera. Sam sekret builda nie jest widoczny w czasie żądania. Nie dodawaj `pages_build_output_dir`: wtedy Wrangler traktuje projekt jak Pages i odrzuca binding `ASSETS`.
+Deploy wgrywa `dist` i Workera z `worker/index.js`. Worker serwuje pliki statyczne. Nie dodawaj `pages_build_output_dir`: wtedy Wrangler traktuje projekt jak Pages i odrzuca binding `ASSETS`.
 
 ```bash
 # Opcjonalny upload z CLI
@@ -52,11 +52,7 @@ Pages → Custom domains → Add → CNAME/APEX na `*.pages.dev` → SSL automat
 
 ## Formularz
 
-Wysłanie idzie na serwer (`POST /api/kontakt`), nie otwiera programu pocztowego. Worker przekazuje treść do Web3Forms, a stamtąd na biuro.relich@gmail.com.
-
-W ustawieniach builda Cloudflare musi być zmienna `WEB3FORMS_ACCESS_KEY` (sekret builda). Komenda deploy wgrywa ją jako sekret Workera o tej samej nazwie. Klucza nie ma w repozytorium.
-
-Klucz powstaje na https://web3forms.com po podaniu adresu **biuro.relich@gmail.com** i potwierdzeniu maila. Bez tej zmiennej w buildzie formularz pokazuje błąd i nic nie wysyła.
+Przeglądarka wysyła formularz prosto do Web3Forms, na biuro.relich@gmail.com. W buildzie Cloudflare zostaje zmienna `WEB3FORMS_ACCESS_KEY` — Vite wstawia ją przy `npm run build`. Klucza nie ma w repozytorium. Bez tej zmiennej formularz pokazuje telefon i nic nie wysyła.
 
 ## Testy podstawowe
 

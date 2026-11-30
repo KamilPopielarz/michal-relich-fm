@@ -385,7 +385,13 @@
             </ul>
           </div>
 
-          <form class="reveal grid gap-4 rounded-[18px] border border-line bg-surface p-[clamp(1.35rem,3vw,1.85rem)] shadow-soft" id="contact-form" novalidate>
+          <form class="reveal relative grid gap-4 rounded-[18px] border border-line bg-surface p-[clamp(1.35rem,3vw,1.85rem)] shadow-soft" id="contact-form" novalidate>
+            <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+              <label>
+                Zostaw to pole puste
+                <input type="text" name="botcheck" tabindex="-1" autocomplete="off" />
+              </label>
+            </div>
             <div>
               <p class="mb-2 text-[0.88rem] font-medium text-ink-soft" id="topic-label">Czego dotyczy zapytanie</p>
               <div class="flex flex-wrap gap-2" role="group" aria-labelledby="topic-label">

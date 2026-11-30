@@ -1,3 +1,5 @@
+import { ADRES_WYSYLKI, KOMUNIKAT_BEZ_WYSYLKI, payloadZapytania } from "./kontakt.js";
+
 const header = document.querySelector(".site-header");
 const toggle = document.querySelector(".nav-toggle");
 const mobileNav = document.querySelector("#mobile-nav");
@@ -256,26 +258,42 @@ if (form && statusEl) {
       return;
     }
 
+    const botcheck = String(data.get("botcheck") || "").trim();
+    if (botcheck) {
+      form.reset();
+      document.querySelectorAll("[data-topic]").forEach((item) => item.setAttribute("aria-pressed", "false"));
+      statusEl.className = "form-status is-ok m-0 min-h-[1.4em] text-[0.92rem]";
+      statusEl.textContent = "Dziękuję. Zapytanie dotarło — odezwę się osobiście.";
+      return;
+    }
+
+    const body = payloadZapytania({ name, email, phone, subject, message }, import.meta.env.WEB3FORMS_ACCESS_KEY);
+    if (!body) {
+      statusEl.className = "form-status is-err m-0 min-h-[1.4em] text-[0.92rem]";
+      statusEl.textContent = KOMUNIKAT_BEZ_WYSYLKI;
+      return;
+    }
+
     const submit = form.querySelector('[type="submit"]');
     statusEl.className = "form-status m-0 min-h-[1.4em] text-[0.92rem] text-teal";
     statusEl.textContent = "Wysyłanie…";
     if (submit) submit.disabled = true;
 
     try {
-      const res = await fetch("/api/kontakt", {
+      const res = await fetch(ADRES_WYSYLKI, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, phone, subject, message }),
+        body: JSON.stringify(body),
       });
       const payload = await res.json().catch(() => ({}));
-      if (!res.ok || payload.ok !== true) throw new Error("send failed");
+      if (!res.ok || payload.success !== true) throw new Error("send failed");
       form.reset();
       document.querySelectorAll("[data-topic]").forEach((item) => item.setAttribute("aria-pressed", "false"));
       statusEl.className = "form-status is-ok m-0 min-h-[1.4em] text-[0.92rem]";
       statusEl.textContent = "Dziękuję. Zapytanie dotarło — odezwę się osobiście.";
     } catch {
       statusEl.className = "form-status is-err m-0 min-h-[1.4em] text-[0.92rem]";
-      statusEl.textContent = "Nie udało się wysłać. Zadzwoń: +48 571 237 970 albo napisz na biuro.relich@gmail.com.";
+      statusEl.textContent = KOMUNIKAT_BEZ_WYSYLKI;
     } finally {
       if (submit) submit.disabled = false;
     }

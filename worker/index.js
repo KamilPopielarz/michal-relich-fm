@@ -1,11 +1,9 @@
-import { handleContact } from "./contact.js";
 import { handleTesty } from "./testy.js";
 import { d1Repository } from "./testy-store.js";
 
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname === "/api/kontakt") return handleContact(request, env);
     if (url.pathname.startsWith("/api/testy")) {
       const repo = env.TESTY_DB ? d1Repository(env.TESTY_DB) : null;
       return handleTesty(request, env, repo);
