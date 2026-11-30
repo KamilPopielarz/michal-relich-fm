@@ -150,6 +150,59 @@
   @apply opacity-100 translate-y-0;
 }
 
+.scope__label {
+  @apply m-0 px-5 pt-5 text-[0.78rem] font-semibold tracking-[0.1em] text-copper uppercase;
+}
+
+.scope__list {
+  @apply relative m-0 grid list-none gap-0 p-4 sm:p-5;
+  grid-template-columns: 1fr;
+}
+
+.scope__list::before {
+  content: "";
+  @apply absolute top-8 bottom-8 left-[2.15rem] w-px bg-copper/50;
+}
+
+.scope__list li {
+  @apply relative grid gap-1 py-3 pr-2 pl-12;
+}
+
+.scope__n {
+  @apply absolute top-3 left-0 z-[1] grid h-7 w-7 place-items-center rounded-full border border-copper bg-bg font-display text-[0.75rem] font-semibold text-copper;
+}
+
+.scope__list strong {
+  @apply font-display text-[1.2rem] font-semibold text-ink;
+}
+
+.scope__list li > span:last-child {
+  @apply text-[0.92rem] text-ink-soft;
+}
+
+@media (min-width: 800px) {
+  .scope__list {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .scope__list::before {
+    top: 1.85rem;
+    right: 8%;
+    bottom: auto;
+    left: 8%;
+    width: auto;
+    height: 1px;
+  }
+
+  .scope__list li {
+    @apply px-4 pt-0 pb-2 pl-0;
+  }
+
+  .scope__n {
+    @apply static mb-3;
+  }
+}
+
 .offer-tab {
   @apply relative cursor-pointer border-0 bg-transparent px-0 py-3 text-left text-[0.95rem] font-semibold text-muted transition;
 }
