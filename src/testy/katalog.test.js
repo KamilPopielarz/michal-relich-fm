@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
-import { miesciSie, wartoscPropozycji, wstawPropozycje } from "./ocena.js";
+import { miesciSie, parsujLiczbe, wartoscPropozycji, wstawPropozycje } from "./ocena.js";
 import {
   DOPISEK,
   MODULY,
   OKRESY,
   PODSTAWA_PRAWNA,
   domyslneOpcje,
+  modulPoId,
+  okresyModulu,
   polaProtokolu,
 } from "./katalog.js";
 
@@ -67,6 +69,75 @@ test("każde pole ma źródło w załączniku, a propozycja mieści się w kryte
       }
     }
   }
+});
+
+function kombinacjeOpcji(modul) {
+  const grupy = [];
+  if (modul.sklad) grupy.push(modul.sklad.wybor.map((wybor) => ({ [modul.sklad.klucz]: wybor.id })));
+  for (const opcja of modul.opcje || []) {
+    grupy.push(opcja.wybor.map((wybor) => ({ [opcja.id]: wybor.id })));
+  }
+  if (modul.ct) grupy.push(modul.ct.wybor.map((wybor) => ({ [modul.ct.klucz]: wybor.id })));
+  if (modul.sklad) {
+    const dodatkowe = new Map();
+    for (const wybor of modul.sklad.wybor) {
+      const dolaczony = wybor.modul ? modulPoId(wybor.modul) : null;
+      for (const opcja of dolaczony?.opcje || []) {
+        if (!dodatkowe.has(opcja.id)) {
+          dodatkowe.set(
+            opcja.id,
+            opcja.wybor.map((item) => ({ [opcja.id]: item.id }))
+          );
+        }
+      }
+    }
+    for (const grupa of dodatkowe.values()) grupy.push(grupa);
+  }
+  if (grupy.length === 0) return [{}];
+  return grupy.reduce(
+    (acc, grupa) => acc.flatMap((bazowa) => grupa.map((wybor) => ({ ...bazowa, ...wybor }))),
+    [{}]
+  );
+}
+
+test("wstawiona propozycja mieści się w kryterium dla każdego aparatu i okresu", () => {
+  let protokoly = 0;
+  for (const modul of MODULY) {
+    for (const opcje of kombinacjeOpcji(modul)) {
+      for (const okres of okresyModulu(modul.id, opcje)) {
+        protokoly += 1;
+        const pola = polaProtokolu(modul.id, opcje, okres);
+        assert.ok(pola.length > 0, `${modul.id} ${okres}`);
+        assert.ok(pola.every((pole) => pole.okres === okres), modul.id);
+        const propozycja = wstawPropozycje(pola);
+        for (const pole of pola) {
+          const wstawiona = propozycja[pole.id]?.w ?? "";
+          const kandydat = wartoscPropozycji(pole);
+          assert.equal(miesciSie(pole, kandydat), true, `${pole.id} kandydat ${kandydat}`);
+          if (String(wstawiona).trim()) {
+            assert.equal(miesciSie(pole, wstawiona), true, `${modul.id} ${okres} ${pole.id} = ${wstawiona}`);
+          }
+        }
+      }
+    }
+  }
+  assert.ok(protokoly > MODULY.length);
+});
+
+test("gęstość optyczna 2.2 zostaje w ±0,20, a protokół miesięczny wykonuje ją albo test kermy", () => {
+  const pola = polaProtokolu("rtg-analog", {}, "miesiac");
+  const gestosc = pola.find((pole) => pole.id === "rtg-analog-2.2");
+  assert.equal(gestosc.kryterium, "±0,20");
+  assert.equal(gestosc.limit.typ, "pm");
+  assert.equal(gestosc.limit.wartosc, 0.2);
+  const kandydat = wartoscPropozycji(gestosc);
+  const liczba = parsujLiczbe(kandydat);
+  assert.equal(miesciSie(gestosc, kandydat), true);
+  assert.ok(Math.abs(liczba) <= 0.2, kandydat);
+  const propozycja = wstawPropozycje(pola);
+  assert.equal(propozycja["rtg-analog-2.1"].w !== "", true);
+  assert.equal(miesciSie(pola.find((pole) => pole.id === "rtg-analog-2.1"), propozycja["rtg-analog-2.1"].w), true);
+  assert.equal(propozycja["rtg-analog-2.2"].w, "");
 });
 
 test("propozycja zostawia puste warianty, których załącznik nie każe wykonywać razem", () => {

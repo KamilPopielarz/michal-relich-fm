@@ -15,6 +15,11 @@ export function parsujLiczbe(value) {
   return Number.isFinite(n) ? n : null;
 }
 
+function tekstLiczby(n, calkowita) {
+  const rounded = calkowita ? Math.round(n) : Math.round(n * 100) / 100;
+  return formatLiczba(rounded);
+}
+
 export function wartoscPropozycji(pole) {
   const limit = pole.limit;
   if (!limit) return "";
@@ -24,11 +29,16 @@ export function wartoscPropozycji(pole) {
   let n;
   if (limit.typ === "max") n = limit.wartosc * 0.7;
   else if (limit.typ === "min") n = limit.wartosc * 1.1;
-  else if (limit.typ === "pm") n = limit.wartosc * 0.4;
+  else if (limit.typ === "pm") n = Math.min(Math.abs(limit.wartosc) * 0.4, Math.abs(limit.wartosc));
   else if (limit.typ === "zakres") n = (limit.min + limit.max) / 2;
   else return "";
-  if (limit.calkowita) n = Math.round(n);
-  return formatLiczba(n);
+  let tekst = tekstLiczby(n, limit.calkowita);
+  if (miesciSie(pole, tekst) === true) return tekst;
+  if (limit.typ === "pm") tekst = tekstLiczby(0, limit.calkowita);
+  else if (limit.typ === "max") tekst = tekstLiczby(Math.min(n, limit.wartosc), limit.calkowita);
+  else if (limit.typ === "min") tekst = tekstLiczby(Math.max(n, limit.wartosc), limit.calkowita);
+  else tekst = tekstLiczby(Math.min(limit.max, Math.max(limit.min, n)), limit.calkowita);
+  return miesciSie(pole, tekst) === true ? tekst : "";
 }
 
 export function miesciSie(pole, wartosc) {
