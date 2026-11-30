@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "printf '%s' \"$WEB3FORMS_ACCESS_KEY\" | npx wrangler secret put WEB3FORMS_ACCESS_KEY && npx wrangler deploy"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
