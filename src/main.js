@@ -153,29 +153,33 @@ function placeTip(region) {
   mapTip.style.top = `${top}px`;
 }
 
+let activeRegion = null;
+
 function showRegion(region) {
+  activeRegion = region;
   regions.forEach((item) => item.classList.toggle("is-on", item === region));
   if (!mapTip || !mapTipName || !mapTipText) return;
   const name = region.dataset.voi;
   mapTipName.textContent = name.charAt(0).toUpperCase() + name.slice(1);
-  mapTipText.textContent =
-    name === "podkarpackie"
-      ? "Wynagrodzenie jest wyższe ze względu na dojazd."
-      : "Usługi są dostępne.";
+  mapTipText.textContent = region.classList.contains("voi--travel")
+    ? "Wynagrodzenie jest wyższe ze względu na dojazd."
+    : "Usługi są dostępne.";
   mapTip.hidden = false;
   placeTip(region);
 }
 
-function hideRegion() {
+function hideRegion(region) {
+  if (region && activeRegion !== region) return;
+  activeRegion = null;
   regions.forEach((item) => item.classList.remove("is-on"));
   if (mapTip) mapTip.hidden = true;
 }
 
 regions.forEach((region) => {
   region.addEventListener("pointerenter", () => showRegion(region));
-  region.addEventListener("pointerleave", hideRegion);
-  region.addEventListener("focus", () => showRegion(region));
-  region.addEventListener("blur", hideRegion);
+  region.addEventListener("pointerleave", () => hideRegion(region));
+  region.addEventListener("mousedown", (event) => event.preventDefault());
+  region.addEventListener("click", (event) => event.preventDefault());
 });
 
 document.querySelectorAll("[data-topic]").forEach((button) => {

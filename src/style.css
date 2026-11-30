@@ -308,9 +308,12 @@ textarea[aria-invalid="true"] {
 }
 
 .voi--cover.is-on,
-.voi--cover:hover,
-.voi--cover:focus-visible {
+.voi--cover:hover {
   fill: #e0b07a;
+}
+
+.voi:focus,
+.voi:focus-visible {
   outline: none;
 }
 
@@ -321,10 +324,8 @@ textarea[aria-invalid="true"] {
 }
 
 .voi--travel.is-on,
-.voi--travel:hover,
-.voi--travel:focus-visible {
+.voi--travel:hover {
   fill: #8fd4ce;
-  outline: none;
 }
 
 .map-tip {
