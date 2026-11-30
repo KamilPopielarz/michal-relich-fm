@@ -30,17 +30,16 @@ npm run preview
 | `update` | kolejne zmiany przed merge do `main` |
 | `messing` | piaskownica / eksperymenty (preview deploy) |
 
-## Cloudflare Pages
+## Cloudflare
 
-Zwykła strona statyczna. Build: `npm run build` → `dist`.
+Build: `npm run build` → `dist`.
 
 - **Build command:** `npm run build`
 - **Deploy command:** `npx wrangler deploy` (zostaw, jeśli nie da się wyczyścić)
-- **Build output directory:** `dist`
 - **Production branch:** `main`
 - Szczegółowa instrukcja PL: w Project store → `docs/cloudflare-pages.md`
 
-`wrangler.toml` ustawia `[assets].directory = "./dist"` i nie ma skryptu Workera `main`, więc `npx wrangler deploy` wgrywa `dist`.
+`npx wrangler deploy` wgrywa `dist` i Workera z `worker/index.js`. Worker serwuje pliki statyczne i przyjmuje `POST /api/kontakt`. Nie dodawaj `pages_build_output_dir`: wtedy Wrangler traktuje projekt jak Pages i odrzuca binding `ASSETS`.
 
 ```bash
 # Opcjonalny upload z CLI
@@ -53,7 +52,13 @@ Pages → Custom domains → Add → CNAME/APEX na `*.pages.dev` → SSL automat
 
 ## Formularz
 
-Domyślnie mailto. Formspree / Web3Forms: `window.CONTACT_ENDPOINT` (+ opcjonalnie `WEB3FORMS_KEY`).
+Wysłanie idzie na serwer (`POST /api/kontakt`), nie otwiera programu pocztowego. Worker przekazuje treść do Web3Forms, a stamtąd na biuro.relich@gmail.com.
+
+Sekret w Cloudflare (Worker `michal-relich-fm` → Settings → Variables and Secrets), typ **Secret**, nazwa dokładnie:
+
+`WEB3FORMS_ACCESS_KEY`
+
+Klucz powstaje na https://web3forms.com po podaniu adresu **biuro.relich@gmail.com** i potwierdzeniu maila. Bez tego sekretu formularz pokazuje błąd i nic nie wysyła.
 
 ## Stack
 

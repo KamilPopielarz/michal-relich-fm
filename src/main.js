@@ -251,61 +251,33 @@ if (form && statusEl) {
 
     if (!ok) {
       statusEl.className = "form-status is-err m-0 min-h-[1.4em] text-[0.92rem]";
-      statusEl.textContent = "Uzupełnij zaznaczone pola — wtedy przygotuję wiadomość.";
+      statusEl.textContent = "Uzupełnij zaznaczone pola.";
       fields.find((input) => input.getAttribute("aria-invalid") === "true")?.focus();
       return;
     }
 
-    const endpoint = window.CONTACT_ENDPOINT || "";
+    const submit = form.querySelector('[type="submit"]');
+    statusEl.className = "form-status m-0 min-h-[1.4em] text-[0.92rem] text-teal";
+    statusEl.textContent = "Wysyłanie…";
+    if (submit) submit.disabled = true;
 
-    if (endpoint) {
-      statusEl.className = "form-status m-0 min-h-[1.4em] text-[0.92rem] text-teal";
-      statusEl.textContent = "Wysyłanie…";
-      try {
-        const payload = Object.fromEntries(data.entries());
-        const res = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            Accept: "application/json",
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            ...payload,
-            access_key: window.WEB3FORMS_KEY || undefined,
-            subject: subject || `Zapytanie ofertowe — ${name}`,
-          }),
-        });
-        if (!res.ok) throw new Error("send failed");
-        form.reset();
-        document.querySelectorAll("[data-topic]").forEach((item) => item.setAttribute("aria-pressed", "false"));
-        statusEl.className = "form-status is-ok m-0 min-h-[1.4em] text-[0.92rem]";
-        statusEl.textContent = "Dziękuję. Zapytanie dotarło — odezwę się osobiście.";
-      } catch {
-        statusEl.className = "form-status is-err m-0 min-h-[1.4em] text-[0.92rem]";
-        statusEl.textContent =
-          "Nie udało się wysłać formularza. Napisz na biuro.relich@gmail.com lub zadzwoń: +48 571 237 970.";
-      }
-      return;
+    try {
+      const res = await fetch("/api/kontakt", {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, phone, subject, message }),
+      });
+      const payload = await res.json().catch(() => ({}));
+      if (!res.ok || payload.ok !== true) throw new Error("send failed");
+      form.reset();
+      document.querySelectorAll("[data-topic]").forEach((item) => item.setAttribute("aria-pressed", "false"));
+      statusEl.className = "form-status is-ok m-0 min-h-[1.4em] text-[0.92rem]";
+      statusEl.textContent = "Dziękuję. Zapytanie dotarło — odezwę się osobiście.";
+    } catch {
+      statusEl.className = "form-status is-err m-0 min-h-[1.4em] text-[0.92rem]";
+      statusEl.textContent = "Nie udało się wysłać. Zadzwoń: +48 571 237 970 albo napisz na biuro.relich@gmail.com.";
+    } finally {
+      if (submit) submit.disabled = false;
     }
-
-    const body = [
-      `Imię: ${name}`,
-      `E-mail: ${email}`,
-      phone ? `Telefon: ${phone}` : null,
-      subject ? `Temat: ${subject}` : null,
-      "",
-      message,
-    ]
-      .filter((line) => line !== null)
-      .join("\n");
-
-    const mailto = `mailto:biuro.relich@gmail.com?subject=${encodeURIComponent(
-      subject || `Zapytanie ofertowe — ${name}`
-    )}&body=${encodeURIComponent(body)}`;
-
-    statusEl.className = "form-status is-ok m-0 min-h-[1.4em] text-[0.92rem]";
-    statusEl.textContent =
-      "Wiadomość jest gotowa. Otwieram program pocztowy — jeśli okno się nie pojawi, napisz na biuro.relich@gmail.com.";
-    window.location.href = mailto;
   });
 }
