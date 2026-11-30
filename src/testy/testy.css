@@ -1,0 +1,260 @@
+.testy-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 4.25rem;
+  padding: 0.75rem clamp(1.25rem, 4vw, 2.5rem);
+  border-bottom: 1px solid var(--color-line);
+}
+
+.testy-bar a,
+.testy-bar button {
+  color: var(--color-ink-soft);
+  text-decoration: none;
+  background: transparent;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+.panel form,
+.wejscie form,
+.panel label,
+.wejscie label {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.panel input,
+.panel select,
+.wejscie input {
+  width: 100%;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  padding: 0.55rem 0.7rem;
+}
+
+.wejscie {
+  min-height: calc(100vh - 4.25rem);
+  display: grid;
+  place-items: center;
+  padding: 2rem 1.25rem;
+}
+
+.wejscie form,
+.karta {
+  width: min(100%, 28rem);
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.4rem;
+  border: 1px solid var(--color-line);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+}
+
+.pulpit {
+  display: grid;
+  grid-template-columns: minmax(16rem, 22rem) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 1.25rem auto 3rem;
+}
+
+.panel {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+}
+
+.panel h2,
+.arkusz h2 {
+  margin: 0;
+}
+
+.lista {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista button {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--color-line);
+  border-radius: 10px;
+  background: transparent;
+  color: inherit;
+  padding: 0.65rem 0.75rem;
+  cursor: pointer;
+}
+
+.lista button[aria-current="true"] {
+  border-color: var(--color-copper);
+}
+
+.arkusz {
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+  padding: clamp(1rem, 2vw, 1.6rem);
+  font-family: "Liberation Serif", Georgia, "Times New Roman", serif;
+}
+
+.arkusz h2,
+.arkusz p,
+.arkusz th,
+.arkusz td,
+.arkusz label,
+.arkusz input,
+.arkusz select,
+.arkusz textarea,
+.arkusz button {
+  color: #111;
+  font-family: inherit;
+}
+
+.podstawa {
+  margin: 0.35rem 0 0.8rem;
+  font-size: 0.92rem;
+}
+
+.dopisek,
+.zrodlo,
+.uwaga-testu {
+  margin: 0.2rem 0 0.7rem;
+  font-size: 0.82rem;
+}
+
+.baner {
+  margin: 0 0 0.9rem;
+  padding: 0.65rem 0.75rem;
+  border: 2px solid #111;
+  font-weight: 700;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 0.9rem;
+}
+
+.meta label,
+.opcje {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.92rem;
+}
+
+.arkusz input,
+.arkusz select,
+.arkusz textarea {
+  width: 100%;
+  border: 1px solid #111;
+  background: #fff;
+  border-radius: 0;
+  padding: 0.4rem 0.45rem;
+  font-size: 1rem;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+.tabela th,
+.tabela td {
+  border: 1px solid #111;
+  vertical-align: top;
+  padding: 0.45rem;
+  text-align: left;
+}
+
+.jest-propozycja {
+  background: #f3f0e6;
+}
+
+.znacznik {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.akcje {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+.arkusz .akcje button,
+.panel button,
+.wejscie button {
+  border: 1px solid #111;
+  background: #fff;
+  color: #111;
+  padding: 0.55rem 0.7rem;
+  cursor: pointer;
+  font-family: "Sora", sans-serif;
+  font-size: 0.92rem;
+}
+
+.panel button,
+.wejscie button {
+  border-color: var(--color-line);
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.arkusz .akcje button:disabled {
+  cursor: not-allowed;
+  color: #666;
+  background: #e6e6e6;
+}
+
+.blad {
+  color: #9a3412;
+  min-height: 1.2em;
+}
+
+.panel .blad {
+  color: #f0b4a2;
+}
+
+.podpis {
+  margin-top: 1rem;
+}
+
+.podpis .ramka {
+  width: min(100%, 16rem);
+  height: 4.2rem;
+  border: 1px solid #111;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 860px) {
+  .pulpit,
+  .meta {
+    grid-template-columns: 1fr;
+  }
+
+  .tabela {
+    display: block;
+    overflow-x: auto;
+  }
+}

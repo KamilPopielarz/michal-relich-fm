@@ -7,11 +7,16 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "test": "node --test worker/contact.test.js worker/testy.test.js src/testy/katalog.test.js src/testy/pdf.test.js",
     "deploy": "printf '%s' \"$WEB3FORMS_ACCESS_KEY\" | npx wrangler secret put WEB3FORMS_ACCESS_KEY && npx wrangler deploy"
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.0"
+  },
+  "dependencies": {
+    "@pdf-lib/fontkit": "^1.1.1",
+    "pdf-lib": "^1.17.1"
   }
 }

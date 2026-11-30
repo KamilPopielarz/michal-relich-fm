@@ -58,6 +58,19 @@ W ustawieniach builda Cloudflare musi być zmienna `WEB3FORMS_ACCESS_KEY` (sekre
 
 Klucz powstaje na https://web3forms.com po podaniu adresu **biuro.relich@gmail.com** i potwierdzeniu maila. Bez tej zmiennej w buildzie formularz pokazuje błąd i nic nie wysyła.
 
+## Testy podstawowe
+
+Adres `/testy` nie jest w menu strony. Hasło to sekret `TESTY_PASSWORD`, nie plik w repozytorium. Lokalnie skopiuj `.env.example` do `.env` (placeholder `zmien-mnie`).
+
+Aparaty i protokoły na Cloudflare trzyma D1 `TESTY_DB`. Blok w `wrangler.toml` jest zakomentowany, żeby deploy formularza przeszedł zanim baza powstanie. Utworzenie:
+
+```bash
+printf '%s' "$TESTY_PASSWORD" | npx wrangler secret put TESTY_PASSWORD
+npx wrangler d1 create michal-relich-testy
+```
+
+Wklej `database_id` do `wrangler.toml`, usuń `#` przy bloku D1 i wdróż jeszcze raz. Tabela utworzy się przy pierwszym zapisie; można też wykonać `npx wrangler d1 migrations apply michal-relich-testy --remote`.
+
 ## Stack
 
 Vite · Tailwind CSS v4 · Fraunces + Sora

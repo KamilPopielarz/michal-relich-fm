@@ -6,3 +6,12 @@ compatibility_date = "2026-11-30"
 directory = "./dist"
 binding = "ASSETS"
 run_worker_first = ["/api/*"]
+
+# Aparaty i protokoły: D1. Zostaw blok zakomentowany, dopóki baza nie istnieje,
+# inaczej wrangler deploy formularza kontaktowego zostanie odrzucony.
+# Po `npx wrangler d1 create michal-relich-testy` wklej database_id i usuń #.
+# [[d1_databases]]
+# binding = "TESTY_DB"
+# database_name = "michal-relich-testy"
+# database_id = "WKLEJ_ID"
+# migrations_dir = "migrations"
