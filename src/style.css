@@ -4,17 +4,21 @@
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Sora", ui-sans-serif, sans-serif;
 
-  --color-ink: #14202b;
-  --color-ink-soft: #3d4f5e;
-  --color-muted: #5c6f7e;
-  --color-teal: #0c6e75;
-  --color-teal-deep: #085058;
-  --color-teal-soft: #7eb8bf;
-  --color-mist: #d7e6ea;
-  --color-bg: #eef3f5;
-  --color-line: rgb(20 32 43 / 0.12);
+  --color-ink: #e7eef2;
+  --color-ink-soft: #c5d3dc;
+  --color-muted: #93a6b3;
+  --color-teal: #8fd4ce;
+  --color-teal-deep: #c9ebe7;
+  --color-teal-soft: #3f8f8a;
+  --color-copper: #e0b07a;
+  --color-copper-deep: #c49255;
+  --color-on-copper: #1c140c;
+  --color-mist: #1a242b;
+  --color-bg: #10161b;
+  --color-surface: #182228;
+  --color-line: rgb(231 238 242 / 0.12);
 
-  --shadow-soft: 0 18px 50px rgb(20 52 62 / 0.08);
+  --shadow-soft: 0 18px 50px rgb(0 0 0 / 0.28);
 }
 
 @layer base {
@@ -36,59 +40,61 @@
   }
 
   a {
-    @apply text-teal-deep underline-offset-[0.18em];
+    @apply text-teal underline-offset-[0.18em];
     text-decoration-thickness: 1px;
   }
 
   a:hover {
-    @apply text-teal;
+    @apply text-teal-deep;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-copper);
+    outline-offset: 3px;
   }
 }
 
-/* Fixed atmospheric wash behind content */
 .atmosphere {
   @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden;
-  background: linear-gradient(165deg, #e7f0f3 0%, #f3f6f7 42%, #e9eef1 100%);
+  background: linear-gradient(165deg, #0e1418 0%, #121a1f 48%, #101816 100%);
 }
 
 .atmosphere__glow {
-  @apply absolute rounded-full opacity-70;
-  filter: blur(40px);
+  @apply absolute rounded-full;
+  filter: blur(48px);
 }
 
 .atmosphere__glow--a {
   width: min(70vw, 720px);
   height: min(70vw, 720px);
-  top: -12%;
-  right: -8%;
-  background: radial-gradient(circle, rgb(126 184 191 / 0.55), transparent 68%);
+  top: -14%;
+  right: -10%;
+  background: radial-gradient(circle, rgb(63 143 138 / 0.32), transparent 68%);
   animation: drift-a 18s ease-in-out infinite alternate;
 }
 
 .atmosphere__glow--b {
   width: min(55vw, 560px);
   height: min(55vw, 560px);
-  bottom: 8%;
-  left: -10%;
-  background: radial-gradient(circle, rgb(12 110 117 / 0.14), transparent 70%);
+  bottom: 6%;
+  left: -12%;
+  background: radial-gradient(circle, rgb(224 176 122 / 0.14), transparent 70%);
   animation: drift-b 22s ease-in-out infinite alternate;
 }
 
 .atmosphere__field {
-  @apply absolute opacity-90;
+  @apply absolute opacity-80;
   inset: -20% -10%;
   background:
-    radial-gradient(circle at 72% 18%, transparent 0 18%, rgb(12 110 117 / 0.05) 18.5%, transparent 19.5%),
-    radial-gradient(circle at 72% 18%, transparent 0 28%, rgb(12 110 117 / 0.045) 28.5%, transparent 29.5%),
-    radial-gradient(circle at 72% 18%, transparent 0 38%, rgb(12 110 117 / 0.04) 38.5%, transparent 39.5%),
-    radial-gradient(circle at 18% 78%, transparent 0 14%, rgb(126 184 191 / 0.08) 14.5%, transparent 15.5%);
+    radial-gradient(circle at 74% 16%, transparent 0 18%, rgb(143 212 206 / 0.07) 18.4%, transparent 19.2%),
+    radial-gradient(circle at 74% 16%, transparent 0 30%, rgb(143 212 206 / 0.05) 30.4%, transparent 31.2%),
+    radial-gradient(circle at 16% 82%, transparent 0 12%, rgb(224 176 122 / 0.08) 12.4%, transparent 13.2%);
 }
 
 .atmosphere__beam {
-  @apply absolute top-[-10%] left-[35%] h-[70%] w-[42%];
-  background: linear-gradient(118deg, transparent 0%, rgb(255 255 255 / 0.35) 42%, transparent 68%);
+  @apply absolute top-[-10%] left-[38%] h-[70%] w-[36%];
+  background: linear-gradient(118deg, transparent 0%, rgb(224 176 122 / 0.08) 42%, transparent 68%);
   transform: rotate(12deg);
-  mix-blend-mode: soft-light;
   animation: beam 14s ease-in-out infinite alternate;
 }
 
@@ -104,7 +110,7 @@
 
 @keyframes beam {
   from { opacity: 0.45; transform: rotate(12deg) translateX(0); }
-  to { opacity: 0.75; transform: rotate(14deg) translateX(2%); }
+  to { opacity: 0.9; transform: rotate(14deg) translateX(2%); }
 }
 
 .hero__wash {
@@ -112,16 +118,20 @@
   background:
     linear-gradient(
       105deg,
-      rgb(238 243 245 / 0.96) 0%,
-      rgb(238 243 245 / 0.9) 34%,
-      rgb(232 242 244 / 0.55) 58%,
-      rgb(12 110 117 / 0.18) 100%
+      rgb(16 22 27 / 0.94) 0%,
+      rgb(16 22 27 / 0.86) 36%,
+      rgb(16 22 27 / 0.42) 62%,
+      rgb(16 22 27 / 0.22) 100%
     ),
-    linear-gradient(180deg, rgb(238 243 245 / 0.35) 0%, transparent 28%, rgb(238 243 245 / 0.55) 100%);
+    linear-gradient(180deg, rgb(16 22 27 / 0.35) 0%, transparent 26%, rgb(16 22 27 / 0.72) 100%);
 }
 
 .site-header.is-scrolled {
   @apply border-line bg-bg/90;
+}
+
+.nav a.is-current {
+  @apply text-copper;
 }
 
 .nav-toggle[aria-expanded="true"] span:first-child {
@@ -140,6 +150,74 @@
   @apply opacity-100 translate-y-0;
 }
 
+.offer-tab {
+  @apply relative cursor-pointer border-0 bg-transparent px-0 py-3 text-left text-[0.95rem] font-semibold text-muted transition;
+}
+
+.offer-tab:hover {
+  @apply text-ink;
+}
+
+.offer-tab[aria-selected="true"] {
+  @apply text-ink;
+}
+
+.offer-tab[aria-selected="true"]::after {
+  content: "";
+  @apply absolute right-0 bottom-0 left-0 h-0.5 bg-copper;
+}
+
+.offer-panel[hidden] {
+  display: none;
+}
+
+.offer-panel {
+  animation: panel-in 280ms ease;
+}
+
+@keyframes panel-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.point {
+  @apply border-l-2 border-copper/70 py-1 pl-4 text-ink-soft;
+}
+
+.lift {
+  @apply transition duration-200;
+}
+
+.lift:hover {
+  @apply -translate-y-0.5 border-copper/50;
+}
+
+.topic {
+  @apply cursor-pointer rounded-full border border-line bg-transparent px-3 py-1.5 text-[0.82rem] font-semibold text-ink-soft transition;
+}
+
+.topic:hover,
+.topic[aria-pressed="true"] {
+  @apply border-copper bg-copper/15 text-copper;
+}
+
+.field-error {
+  @apply text-[0.82rem] text-[#e7b4a6];
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"] {
+  border-color: #e7b4a6;
+}
+
+.form-status.is-ok {
+  @apply text-teal;
+}
+
+.form-status.is-err {
+  @apply text-[#e7b4a6];
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -147,7 +225,9 @@
 
   .atmosphere__glow,
   .atmosphere__beam,
-  .reveal {
+  .reveal,
+  .offer-panel,
+  .lift {
     animation: none !important;
     transition: none !important;
   }

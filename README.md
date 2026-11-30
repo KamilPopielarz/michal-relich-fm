@@ -18,7 +18,7 @@ npm run preview
 
 ## Kontakt na stronie
 
-- Telefony: **+48 530 541 436**, **+48 571 237 970**
+- Telefon: **+48 571 237 970**
 - E-mail: biuro.relich@gmail.com
 - Stopka: NIP 9581724594 (bez adresu ulicy); CEIDG / JDG
 
