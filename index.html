@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Michał Relich — Fizyk Medyczny i IOR typ R</title>
+    <meta
+      name="description"
+      content="Fizyk medyczny i Inspektor Ochrony Radiologicznej typ R. Testy aparatów RTG, dozymetria, projekty osłon, SZJ i stały nadzór — szpitale i prywatne pracownie w całej Polsce."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body class="min-h-screen">
+    <div class="atmosphere" aria-hidden="true">
+      <div class="atmosphere__glow atmosphere__glow--a"></div>
+      <div class="atmosphere__glow atmosphere__glow--b"></div>
+      <div class="atmosphere__field"></div>
+      <div class="atmosphere__beam"></div>
+    </div>
+
+    <header
+      class="site-header sticky top-0 z-40 flex h-[4.25rem] items-center justify-between gap-4 border-b border-transparent bg-bg/80 px-[clamp(1.25rem,4vw,2.5rem)] backdrop-blur-md transition-[border-color,background] duration-250"
+    >
+      <a class="flex flex-col gap-0.5 leading-tight text-ink no-underline hover:text-ink" href="#top">
+        <span class="font-display text-[1.15rem] font-semibold tracking-tight">Michał Relich</span>
+        <span class="text-[0.72rem] font-medium tracking-[0.04em] text-muted uppercase">Fizyk Medyczny</span>
+      </a>
+
+      <nav class="nav hidden items-center gap-5 md:flex" aria-label="Główne">
+        <a class="text-[0.92rem] font-medium text-ink-soft no-underline hover:text-teal" href="#uslugi">Usługi</a>
+        <a class="text-[0.92rem] font-medium text-ink-soft no-underline hover:text-teal" href="#wspolpraca">Współpraca</a>
+        <a class="text-[0.92rem] font-medium text-ink-soft no-underline hover:text-teal" href="#o-mnie">O mnie</a>
+        <span class="flex flex-wrap items-center gap-x-3.5 gap-y-1" aria-label="Telefony">
+          <a class="whitespace-nowrap text-[0.82rem] font-semibold text-ink no-underline hover:text-teal" href="tel:+48530541436">+48 530 541 436</a>
+          <a class="whitespace-nowrap text-[0.82rem] font-semibold text-ink no-underline hover:text-teal" href="tel:+48571237970">+48 571 237 970</a>
+        </span>
+        <a
+          class="rounded-[10px] bg-teal px-4 py-2.5 text-[0.92rem] font-medium text-white no-underline transition hover:-translate-y-px hover:bg-teal-deep hover:text-white"
+          href="#kontakt"
+          >Kontakt</a
+        >
+      </nav>
+
+      <button
+        class="nav-toggle inline-flex h-10 w-10 flex-col justify-center gap-1.5 p-1.5 md:hidden"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Otwórz menu"
+      >
+        <span class="block h-0.5 w-full rounded bg-ink transition"></span>
+        <span class="block h-0.5 w-full rounded bg-ink transition"></span>
+      </button>
+    </header>
+
+    <div id="mobile-nav" class="flex flex-col gap-1 border-b border-line bg-bg/95 px-5 py-3 md:hidden" hidden>
+      <a class="border-b border-line py-3 font-medium text-ink no-underline" href="#uslugi">Usługi</a>
+      <a class="border-b border-line py-3 font-medium text-ink no-underline" href="#wspolpraca">Współpraca</a>
+      <a class="border-b border-line py-3 font-medium text-ink no-underline" href="#o-mnie">O mnie</a>
+      <a class="border-b border-line py-3 font-medium text-ink no-underline" href="#kontakt">Kontakt</a>
+      <a class="border-b border-line py-3 font-medium text-ink no-underline" href="tel:+48530541436">+48 530 541 436</a>
+      <a class="border-b border-line py-3 font-medium text-ink no-underline" href="tel:+48571237970">+48 571 237 970</a>
+    </div>
+
+    <main id="top">
+      <section class="relative isolate flex min-h-[calc(100svh-4.25rem)] flex-col justify-center overflow-hidden">
+        <div class="absolute inset-0 -z-0" aria-hidden="true">
+          <picture>
+            <source srcset="/images/hero-ct.webp" type="image/webp" />
+            <img
+              class="block h-full w-full scale-[1.02] object-cover object-[68%_45%]"
+              src="/images/hero-ct.jpg"
+              alt=""
+              width="2400"
+              height="1600"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </picture>
+          <div class="hero__wash"></div>
+        </div>
+
+        <div class="relative z-10 mx-auto w-full max-w-[1120px] px-[clamp(1.25rem,5vw,3rem)] py-[clamp(2.5rem,8vh,5rem)]">
+          <p class="reveal mb-5 text-[0.84rem] font-semibold tracking-[0.08em] text-teal uppercase">
+            Fizyk medyczny · IOR typ R
+          </p>
+          <h1 class="reveal mb-6 max-w-[11ch] font-display text-[clamp(2.75rem,9vw,5.4rem)] font-semibold tracking-[-0.035em] leading-[0.98]">
+            Michał Relich
+            <span class="mt-[0.15em] block max-w-none text-[0.42em] font-medium tracking-tight text-ink-soft">Fizyk Medyczny</span>
+          </h1>
+          <p class="reveal mb-8 max-w-xl text-[clamp(1.05rem,2.2vw,1.25rem)] text-ink-soft">
+            Przejmuję ochronę radiologiczną Twojej pracowni — od testów i dozymetrii po zezwolenia i stały nadzór — żebyście mogli skupić się na pacjentach.
+          </p>
+          <div class="reveal mb-7 flex flex-wrap gap-3.5">
+            <a
+              class="inline-flex min-h-12 items-center justify-center rounded-xl bg-teal px-5 py-3 text-[0.95rem] font-semibold text-white no-underline shadow-[0_10px_28px_rgb(12_110_117/0.22)] transition hover:-translate-y-0.5 hover:bg-teal-deep hover:text-white"
+              href="#kontakt"
+              >Napisz lub zadzwoń</a
+            >
+            <a
+              class="inline-flex min-h-12 items-center justify-center rounded-xl border border-teal/30 bg-white/70 px-5 py-3 text-[0.95rem] font-semibold text-teal-deep no-underline backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-teal hover:bg-white/90 hover:text-teal"
+              href="#uslugi"
+              >Zobacz zakres usług</a
+            >
+          </div>
+          <p class="reveal m-0 text-[0.92rem] text-muted">Szpitale i prywatne pracownie RTG · cała Polska</p>
+        </div>
+      </section>
+
+      <section
+        class="mx-auto mb-8 grid max-w-[1120px] gap-px overflow-hidden rounded-[18px] border border-line bg-line px-[clamp(1.25rem,5vw,3rem)] sm:grid-cols-2 sm:px-0"
+        aria-label="Role"
+        style="padding-left: 0; padding-right: 0; margin-left: clamp(1.25rem, 5vw, calc((100% - 1120px) / 2 + 1.25rem)); margin-right: clamp(1.25rem, 5vw, calc((100% - 1120px) / 2 + 1.25rem)); max-width: min(1120px, calc(100% - 2.5rem));"
+      >
+        <div class="reveal bg-white/70 p-[clamp(1.5rem,4vw,2.25rem)] backdrop-blur-sm">
+          <h2 class="mb-2.5 font-display text-[clamp(1.45rem,3vw,1.85rem)]">Fizyk medyczny</h2>
+          <p class="m-0 max-w-xl text-ink-soft">
+            Nadzór fizyki medycznej w medycynie nuklearnej, rentgenodiagnostyce i radiologii zabiegowej — pomiary, dokumentacja i wsparcie na co dzień.
+          </p>
+        </div>
+        <div class="reveal bg-white/70 p-[clamp(1.5rem,4vw,2.25rem)] backdrop-blur-sm">
+          <h2 class="mb-2.5 font-display text-[clamp(1.45rem,3vw,1.85rem)]">IOR typ R</h2>
+          <p class="m-0 max-w-xl text-ink-soft">
+            Inspektor Ochrony Radiologicznej typ R: stały nadzór, przygotowanie do kontroli i reprezentacja placówki wobec organów nadzoru.
+          </p>
+        </div>
+      </section>
+
+      <section id="uslugi" class="mx-auto max-w-[1120px] px-[clamp(1.25rem,5vw,3rem)] py-[clamp(3.5rem,9vh,6rem)]">
+        <div class="reveal mb-[clamp(2rem,5vh,3rem)] max-w-xl">
+          <p class="mb-3 text-[0.8rem] font-semibold tracking-[0.1em] text-teal uppercase">Oferta</p>
+          <h2 class="mb-3 font-display text-[clamp(1.85rem,4.5vw,2.75rem)]">Kompleksowa ochrona radiologiczna — bez zbędnego szumu</h2>
+          <p class="text-ink-soft">
+            Pełny zakres dla szpitali i prywatnych użytkowników aparatów RTG. Możesz zamówić pojedynczą usługę albo stałą opiekę nad pracownią.
+          </p>
+        </div>
+
+        <figure class="reveal mb-[clamp(2rem,5vh,3rem)]">
+          <picture>
+            <source srcset="/images/console-mri.webp" type="image/webp" />
+            <img
+              class="block max-h-[min(52vh,420px)] w-full object-cover object-[center_40%] [filter:saturate(0.92)_contrast(1.02)]"
+              src="/images/console-mri.jpg"
+              alt="Konsola diagnostyczna z obrazem MRI — codzienne środowisko pracy fizyka medycznego"
+              width="1600"
+              height="1067"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+          <figcaption class="mt-2.5 text-[0.85rem] tracking-wide text-muted">
+            Obrazowanie medyczne — precyzja pomiarów i kontroli jakości
+          </figcaption>
+        </figure>
+
+        <ul class="grid border-t border-line">
+          <li class="service reveal grid grid-cols-[auto_1fr] items-start gap-4 border-b border-line py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-7 sm:py-7">
+            <span class="pt-0.5 font-display text-[1.15rem] font-semibold text-teal-soft">01</span>
+            <div>
+              <h3 class="mb-1.5 font-display text-[clamp(1.15rem,2.4vw,1.4rem)]">Testy podstawowe, specjalistyczne i akceptacyjne</h3>
+              <p class="m-0 max-w-2xl text-ink-soft">Kontrole jakości aparatów RTG zgodnie z wymaganiami — od bieżących testów po odbiór nowego sprzętu.</p>
+            </div>
+          </li>
+          <li class="service reveal grid grid-cols-[auto_1fr] items-start gap-4 border-b border-line py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-7 sm:py-7">
+            <span class="pt-0.5 font-display text-[1.15rem] font-semibold text-teal-soft">02</span>
+            <div>
+              <h3 class="mb-1.5 font-display text-[clamp(1.15rem,2.4vw,1.4rem)]">Dozymetria i pomiary mocy dawki</h3>
+              <p class="m-0 max-w-2xl text-ink-soft">Monitoring dawek personelu i środowiska pracy, pomiary oraz wsparcie przy interpretacji wyników.</p>
+            </div>
+          </li>
+          <li class="service reveal grid grid-cols-[auto_1fr] items-start gap-4 border-b border-line py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-7 sm:py-7">
+            <span class="pt-0.5 font-display text-[1.15rem] font-semibold text-teal-soft">03</span>
+            <div>
+              <h3 class="mb-1.5 font-display text-[clamp(1.15rem,2.4vw,1.4rem)]">Projekty osłon stałych i zezwolenia</h3>
+              <p class="m-0 max-w-2xl text-ink-soft">Projekt osłon, dokumentacja i przeprowadzenie procesu uzyskania zezwolenia — od pierwszej konsultacji do decyzji organu.</p>
+            </div>
+          </li>
+          <li class="service reveal grid grid-cols-[auto_1fr] items-start gap-4 border-b border-line py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-7 sm:py-7">
+            <span class="pt-0.5 font-display text-[1.15rem] font-semibold text-teal-soft">04</span>
+            <div>
+              <h3 class="mb-1.5 font-display text-[clamp(1.15rem,2.4vw,1.4rem)]">SZJ, audyty i dokumentacja</h3>
+              <p class="m-0 max-w-2xl text-ink-soft">System zarządzania jakością, audyty kliniczne oraz aktualizacja dokumentów wymaganych przepisami.</p>
+            </div>
+          </li>
+          <li class="service reveal grid grid-cols-[auto_1fr] items-start gap-4 border-b border-line py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-7 sm:py-7">
+            <span class="pt-0.5 font-display text-[1.15rem] font-semibold text-teal-soft">05</span>
+            <div>
+              <h3 class="mb-1.5 font-display text-[clamp(1.15rem,2.4vw,1.4rem)]">Stały nadzór FM i IOR typ R</h3>
+              <p class="m-0 max-w-2xl text-ink-soft">Cykliczna opieka nad pracownią: terminy, testy, obecność przy kontrolach i bieżące doradztwo.</p>
+            </div>
+          </li>
+          <li class="service reveal grid grid-cols-[auto_1fr] items-start gap-4 border-b border-line py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-7 sm:py-7">
+            <span class="pt-0.5 font-display text-[1.15rem] font-semibold text-teal-soft">06</span>
+            <div>
+              <h3 class="mb-1.5 font-display text-[clamp(1.15rem,2.4vw,1.4rem)]">Procedury radiologiczne</h3>
+              <p class="m-0 max-w-2xl text-ink-soft">Opracowanie i aktualizacja procedur roboczych — czytelne, praktyczne i zgodne z obowiązującymi wymaganiami.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="wspolpraca" class="mx-auto max-w-[1120px] px-[clamp(1.25rem,5vw,3rem)] py-[clamp(3.5rem,9vh,6rem)]">
+        <div class="reveal mb-[clamp(2rem,5vh,3rem)] max-w-xl">
+          <p class="mb-3 text-[0.8rem] font-semibold tracking-[0.1em] text-teal uppercase">Jak wygląda współpraca</p>
+          <h2 class="mb-3 font-display text-[clamp(1.85rem,4.5vw,2.75rem)]">Prosto, przejrzyście, z osobą odpowiedzialną</h2>
+          <p class="text-ink-soft">Bez anonimowej „firmy w tle”. Rozmawiasz ze mną — od pierwszego telefonu po kontrolę w placówce.</p>
+        </div>
+        <ol class="grid gap-4 md:grid-cols-3">
+          <li class="reveal grid gap-1.5 rounded-[14px] border border-line bg-white/70 p-5 shadow-soft">
+            <strong class="font-display text-[1.25rem] font-semibold">1. Rozmowa o potrzebach</strong>
+            <span class="text-ink-soft">Krótki kontakt: nowa pracownia, stały nadzór, testy albo zezwolenie — ustalimy zakres.</span>
+          </li>
+          <li class="reveal grid gap-1.5 rounded-[14px] border border-line bg-white/70 p-5 shadow-soft">
+            <strong class="font-display text-[1.25rem] font-semibold">2. Propozycja i terminy</strong>
+            <span class="text-ink-soft">Jasny plan: co robię, kiedy, jakie dokumenty będą potrzebne po Waszej stronie.</span>
+          </li>
+          <li class="reveal grid gap-1.5 rounded-[14px] border border-line bg-white/70 p-5 shadow-soft">
+            <strong class="font-display text-[1.25rem] font-semibold">3. Realizacja i opieka</strong>
+            <span class="text-ink-soft">Pomiary, dokumentacja, wnioski i — przy stałej współpracy — ciągły nadzór FM / IOR R.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section id="o-mnie">
+        <div class="reveal max-h-[min(58vh,520px)] overflow-hidden bg-mist">
+          <picture>
+            <source srcset="/images/suite-carm.webp" type="image/webp" />
+            <img
+              class="block h-[min(58vh,520px)] w-full object-cover object-[center_45%] [filter:saturate(0.9)_contrast(1.03)]"
+              src="/images/suite-carm.jpg"
+              alt="Pracownia radiologii zabiegowej z aparatem typu C-arm — typowe środowisko nadzoru FM i IOR"
+              width="2000"
+              height="1107"
+              loading="lazy"
+              decoding="async"
+            />
+          </picture>
+        </div>
+        <div class="mx-auto max-w-[1120px] px-[clamp(1.25rem,5vw,3rem)] pt-[clamp(2.5rem,6vh,4rem)] pb-[clamp(3.5rem,8vh,5.5rem)]">
+          <div class="reveal max-w-xl">
+            <p class="mb-3 text-[0.8rem] font-semibold tracking-[0.1em] text-teal uppercase">O mnie</p>
+            <h2 class="mb-5 font-display text-[clamp(1.85rem,4vw,2.5rem)]">Doświadczenie z codziennej pracy w szpitalu</h2>
+            <p class="text-ink-soft">
+              Jestem fizykiem medycznym w zakresie medycyny nuklearnej, rentgenodiagnostyki i radiologii zabiegowej oraz Inspektorem Ochrony Radiologicznej typ&nbsp;R.
+            </p>
+            <p class="text-ink-soft">
+              Pracuję w kilku placówkach szpitalnych — w każdej w innym obszarze. Dzięki temu znam realia szpitalne od środka: terminy, kontrole, dokumentację i to, czego personel naprawdę potrzebuje na co dzień.
+            </p>
+            <p class="mb-0 pt-2 text-[0.95rem] text-muted">
+              Współpracuję z placówkami w całej Polsce. Nazwy szpitali, z którymi pracuję na etacie, nie publikuję na stronie — chętnie opowiem o doświadczeniu w rozmowie.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="kontakt" class="mx-auto max-w-[1120px] px-[clamp(1.25rem,5vw,3rem)] py-[clamp(3.5rem,9vh,6rem)]">
+        <div class="grid items-start gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-14">
+          <div class="reveal">
+            <p class="mb-3 text-[0.8rem] font-semibold tracking-[0.1em] text-teal uppercase">Kontakt</p>
+            <h2 class="mb-3 font-display text-[clamp(1.85rem,4vw,2.6rem)]">Porozmawiajmy o Waszej pracowni</h2>
+            <p class="max-w-md text-ink-soft">
+              Napisz lub zadzwoń — odpowiadam osobiście. Jeśli wolisz formularz, wyślij wiadomość poniżej.
+            </p>
+            <ul class="mt-7 grid gap-4">
+              <li class="grid gap-1">
+                <span class="text-[0.78rem] font-semibold tracking-[0.08em] text-muted uppercase">Telefon</span>
+                <div class="flex flex-wrap gap-x-5 gap-y-1">
+                  <a class="text-[1.2rem] font-semibold text-ink no-underline hover:text-teal" href="tel:+48530541436">+48 530 541 436</a>
+                  <a class="text-[1.2rem] font-semibold text-ink no-underline hover:text-teal" href="tel:+48571237970">+48 571 237 970</a>
+                </div>
+              </li>
+              <li class="grid gap-1">
+                <span class="text-[0.78rem] font-semibold tracking-[0.08em] text-muted uppercase">E-mail</span>
+                <a class="text-[1.2rem] font-semibold text-ink no-underline hover:text-teal" href="mailto:biuro.relich@gmail.com">biuro.relich@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+
+          <form class="reveal grid gap-4 rounded-[18px] border border-line bg-white/80 p-[clamp(1.35rem,3vw,1.85rem)] shadow-soft" id="contact-form" novalidate>
+            <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
+              Imię i nazwisko
+              <input
+                class="w-full rounded-xl border border-ink/15 bg-white/90 px-4 py-3 font-sans text-ink transition focus:border-teal focus:shadow-[0_0_0_3px_rgb(12_110_117/0.15)] focus:outline-none"
+                type="text"
+                name="name"
+                autocomplete="name"
+                required
+              />
+            </label>
+            <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
+              E-mail
+              <input
+                class="w-full rounded-xl border border-ink/15 bg-white/90 px-4 py-3 font-sans text-ink transition focus:border-teal focus:shadow-[0_0_0_3px_rgb(12_110_117/0.15)] focus:outline-none"
+                type="email"
+                name="email"
+                autocomplete="email"
+                required
+              />
+            </label>
+            <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
+              Telefon <span class="font-normal text-muted">(opcjonalnie)</span>
+              <input
+                class="w-full rounded-xl border border-ink/15 bg-white/90 px-4 py-3 font-sans text-ink transition focus:border-teal focus:shadow-[0_0_0_3px_rgb(12_110_117/0.15)] focus:outline-none"
+                type="tel"
+                name="phone"
+                autocomplete="tel"
+              />
+            </label>
+            <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
+              Placówka / temat
+              <input
+                class="w-full rounded-xl border border-ink/15 bg-white/90 px-4 py-3 font-sans text-ink transition focus:border-teal focus:shadow-[0_0_0_3px_rgb(12_110_117/0.15)] focus:outline-none"
+                type="text"
+                name="subject"
+                autocomplete="organization"
+              />
+            </label>
+            <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
+              Wiadomość
+              <textarea
+                class="w-full rounded-xl border border-ink/15 bg-white/90 px-4 py-3 font-sans text-ink transition focus:border-teal focus:shadow-[0_0_0_3px_rgb(12_110_117/0.15)] focus:outline-none"
+                name="message"
+                rows="5"
+                required
+              ></textarea>
+            </label>
+            <button
+              class="mt-1 inline-flex min-h-12 w-fit cursor-pointer items-center justify-center rounded-xl border-0 bg-teal px-5 py-3 font-sans text-[0.95rem] font-semibold text-white shadow-[0_10px_28px_rgb(12_110_117/0.22)] transition hover:-translate-y-0.5 hover:bg-teal-deep"
+              type="submit"
+            >
+              Wyślij wiadomość
+            </button>
+            <p class="form-status m-0 min-h-[1.4em] text-[0.92rem] text-teal-deep" id="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer
+      class="mx-auto grid max-w-[1120px] gap-4 border-t border-line px-[clamp(1.25rem,5vw,3rem)] pt-10 pb-12 text-[0.92rem] text-muted sm:grid-cols-[1.2fr_1fr] sm:items-end"
+    >
+      <div class="grid gap-1">
+        <strong class="font-semibold text-ink">Michał Relich Fizyk Medyczny</strong>
+        <span>CEIDG · NIP 9581724594</span>
+      </div>
+      <div class="flex flex-wrap gap-x-6 gap-y-3">
+        <a class="font-medium text-ink-soft no-underline hover:text-teal" href="tel:+48530541436">+48 530 541 436</a>
+        <a class="font-medium text-ink-soft no-underline hover:text-teal" href="tel:+48571237970">+48 571 237 970</a>
+        <a class="font-medium text-ink-soft no-underline hover:text-teal" href="mailto:biuro.relich@gmail.com">biuro.relich@gmail.com</a>
+      </div>
+      <p class="col-span-full m-0 text-[0.85rem]">Strona informacyjna · cała Polska</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,158 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Sora", ui-sans-serif, sans-serif;
+
+  --color-ink: #14202b;
+  --color-ink-soft: #3d4f5e;
+  --color-muted: #5c6f7e;
+  --color-teal: #0c6e75;
+  --color-teal-deep: #085058;
+  --color-teal-soft: #7eb8bf;
+  --color-mist: #d7e6ea;
+  --color-bg: #eef3f5;
+  --color-line: rgb(20 32 43 / 0.12);
+
+  --shadow-soft: 0 18px 50px rgb(20 52 62 / 0.08);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-semibold tracking-tight;
+    line-height: 1.15;
+  }
+
+  a {
+    @apply text-teal-deep underline-offset-[0.18em];
+    text-decoration-thickness: 1px;
+  }
+
+  a:hover {
+    @apply text-teal;
+  }
+}
+
+/* Fixed atmospheric wash behind content */
+.atmosphere {
+  @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden;
+  background: linear-gradient(165deg, #e7f0f3 0%, #f3f6f7 42%, #e9eef1 100%);
+}
+
+.atmosphere__glow {
+  @apply absolute rounded-full opacity-70;
+  filter: blur(40px);
+}
+
+.atmosphere__glow--a {
+  width: min(70vw, 720px);
+  height: min(70vw, 720px);
+  top: -12%;
+  right: -8%;
+  background: radial-gradient(circle, rgb(126 184 191 / 0.55), transparent 68%);
+  animation: drift-a 18s ease-in-out infinite alternate;
+}
+
+.atmosphere__glow--b {
+  width: min(55vw, 560px);
+  height: min(55vw, 560px);
+  bottom: 8%;
+  left: -10%;
+  background: radial-gradient(circle, rgb(12 110 117 / 0.14), transparent 70%);
+  animation: drift-b 22s ease-in-out infinite alternate;
+}
+
+.atmosphere__field {
+  @apply absolute opacity-90;
+  inset: -20% -10%;
+  background:
+    radial-gradient(circle at 72% 18%, transparent 0 18%, rgb(12 110 117 / 0.05) 18.5%, transparent 19.5%),
+    radial-gradient(circle at 72% 18%, transparent 0 28%, rgb(12 110 117 / 0.045) 28.5%, transparent 29.5%),
+    radial-gradient(circle at 72% 18%, transparent 0 38%, rgb(12 110 117 / 0.04) 38.5%, transparent 39.5%),
+    radial-gradient(circle at 18% 78%, transparent 0 14%, rgb(126 184 191 / 0.08) 14.5%, transparent 15.5%);
+}
+
+.atmosphere__beam {
+  @apply absolute top-[-10%] left-[35%] h-[70%] w-[42%];
+  background: linear-gradient(118deg, transparent 0%, rgb(255 255 255 / 0.35) 42%, transparent 68%);
+  transform: rotate(12deg);
+  mix-blend-mode: soft-light;
+  animation: beam 14s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-4%, 5%, 0) scale(1.06); }
+}
+
+@keyframes drift-b {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(6%, -4%, 0); }
+}
+
+@keyframes beam {
+  from { opacity: 0.45; transform: rotate(12deg) translateX(0); }
+  to { opacity: 0.75; transform: rotate(14deg) translateX(2%); }
+}
+
+.hero__wash {
+  @apply absolute inset-0;
+  background:
+    linear-gradient(
+      105deg,
+      rgb(238 243 245 / 0.96) 0%,
+      rgb(238 243 245 / 0.9) 34%,
+      rgb(232 242 244 / 0.55) 58%,
+      rgb(12 110 117 / 0.18) 100%
+    ),
+    linear-gradient(180deg, rgb(238 243 245 / 0.35) 0%, transparent 28%, rgb(238 243 245 / 0.55) 100%);
+}
+
+.site-header.is-scrolled {
+  @apply border-line bg-bg/90;
+}
+
+.nav-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(4px) rotate(45deg);
+}
+
+.nav-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-4px) rotate(-45deg);
+}
+
+.reveal {
+  @apply opacity-0 translate-y-[18px] transition duration-700 ease-out;
+}
+
+.reveal.is-visible {
+  @apply opacity-100 translate-y-0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .atmosphere__glow,
+  .atmosphere__beam,
+  .reveal {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .reveal {
+    @apply opacity-100 translate-y-0;
+  }
+}
