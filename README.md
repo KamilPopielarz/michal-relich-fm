@@ -32,18 +32,18 @@ npm run preview
 
 ## Cloudflare Pages
 
-Zwykła strona statyczna. Git wgrywa katalog `dist`; nie ma deployu Workera.
+Zwykła strona statyczna. Build: `npm run build` → `dist`.
 
 - **Build command:** `npm run build`
-- **Deploy command:** puste
+- **Deploy command:** `npx wrangler deploy` (zostaw, jeśli nie da się wyczyścić)
 - **Build output directory:** `dist`
 - **Production branch:** `main`
 - Szczegółowa instrukcja PL: w Project store → `docs/cloudflare-pages.md`
 
-`wrangler.toml` zawiera tylko `pages_build_output_dir = "./dist"`.
+`wrangler.toml` ustawia `[assets].directory = "./dist"` i nie ma skryptu Workera `main`, więc `npx wrangler deploy` wgrywa `dist`.
 
 ```bash
-# Opcjonalny upload z CLI (Pages, nie komenda deploy w Git)
+# Opcjonalny upload z CLI
 ./scripts/deploy-pages.sh
 ```
 
