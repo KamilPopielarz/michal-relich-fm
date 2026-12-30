@@ -2,139 +2,95 @@ import { ADRES_WYSYLKI, KOMUNIKAT_BEZ_WYSYLKI, payloadZapytania } from "./kontak
 
 const header = document.querySelector(".site-header");
 const toggle = document.querySelector(".nav-toggle");
-const mobileNav = document.querySelector("#mobile-nav");
+const navigation = document.querySelector("#navigation");
 const form = document.querySelector("#contact-form");
 const statusEl = document.querySelector("#form-status");
-const tablist = document.querySelector("[data-tabs]");
 
-function onScroll() {
-  if (!header) return;
-  header.classList.toggle("is-scrolled", window.scrollY > 8);
+function setMenu(open) {
+  if (toggle.getAttribute("aria-expanded") === String(open)) return;
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.setAttribute("aria-label", open ? "Zamknij menu" : "Otwórz menu");
 }
 
-onScroll();
-window.addEventListener("scroll", onScroll, { passive: true });
-
-if (toggle && mobileNav) {
-  toggle.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    toggle.setAttribute("aria-label", open ? "Otwórz menu" : "Zamknij menu");
-    mobileNav.hidden = open;
-  });
-
-  mobileNav.querySelectorAll("a").forEach((link) => {
-    link.addEventListener("click", () => {
-      toggle.setAttribute("aria-expanded", "false");
-      toggle.setAttribute("aria-label", "Otwórz menu");
-      mobileNav.hidden = true;
-    });
-  });
-}
-
-const revealEls = document.querySelectorAll(".reveal");
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          io.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-  );
-  revealEls.forEach((el, i) => {
-    el.style.transitionDelay = `${Math.min(i % 6, 4) * 60}ms`;
-    io.observe(el);
-  });
-} else {
-  revealEls.forEach((el) => el.classList.add("is-visible"));
-}
-
-const tabs = tablist ? [...tablist.querySelectorAll('[role="tab"]')] : [];
-const panels = [...document.querySelectorAll('[role="tabpanel"]')];
-
-function selectTab(id, { updateHash = false } = {}) {
-  const tab = tabs.find((item) => item.dataset.tab === id);
-  if (!tab) return;
-  tabs.forEach((item) => {
-    const on = item === tab;
-    item.setAttribute("aria-selected", String(on));
-    item.tabIndex = on ? 0 : -1;
-  });
-  panels.forEach((panel) => {
-    panel.hidden = panel.dataset.panel !== id;
-  });
-  if (updateHash && location.hash !== `#${id}`) {
-    history.replaceState(null, "", `#${id}`);
+toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+document.addEventListener("click", (event) => {
+  if (!toggle.contains(event.target)) setMenu(false);
+  // Smooth only deliberate pointer navigation, not focus changes or keyboard input.
+  if (event.detail > 0 && event.target.closest('a[href^="#"]')) {
+    document.documentElement.classList.add("smooth-navigation");
+    requestAnimationFrame(() => document.documentElement.classList.remove("smooth-navigation"));
   }
-  markCurrent();
+});
+header.addEventListener("focusout", (event) => {
+  if (!header.contains(event.relatedTarget)) setMenu(false);
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+    setMenu(false);
+    toggle.focus();
+  }
+});
+matchMedia("(width >= 76rem)").addEventListener("change", () => setMenu(false));
+
+// Only animate elements coming into view; never hide content while waiting for JS.
+if ("IntersectionObserver" in window && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (!entry.target.matches(":target")) entry.target.classList.add("is-visible");
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
 }
 
-if (tablist) {
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      selectTab(tab.dataset.tab, { updateHash: true });
-    });
-  });
-
-  tablist.addEventListener("keydown", (event) => {
-    const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
-    if (!keys.includes(event.key)) return;
-    event.preventDefault();
-    const current = tabs.findIndex((tab) => tab.getAttribute("aria-selected") === "true");
-    let next = current;
-    if (event.key === "ArrowRight") next = (current + 1) % tabs.length;
-    if (event.key === "ArrowLeft") next = (current - 1 + tabs.length) % tabs.length;
-    if (event.key === "Home") next = 0;
-    if (event.key === "End") next = tabs.length - 1;
-    tabs[next].focus();
-    selectTab(tabs[next].dataset.tab, { updateHash: true });
-  });
-}
-
-const tabIds = new Set(tabs.map((tab) => tab.dataset.tab));
+const services = [...document.querySelectorAll(".service")];
+const navLinks = [...navigation.querySelectorAll("[data-nav]")];
+const sections = [...document.querySelectorAll("main > section[id]")];
+const training = document.getElementById("szkolenia");
+let activeSection;
 
 function openFromHash() {
-  const id = location.hash.replace("#", "");
-  if (!tabIds.has(id)) return;
-  selectTab(id);
-  const tabsEl = document.querySelector("[data-tabs]");
-  if (!tabsEl) return;
-  const top = tabsEl.getBoundingClientRect().top + window.scrollY - 88;
-  window.scrollTo({ top, behavior: "smooth" });
+  const id = location.hash.slice(1).replace(/^(tab|panel)-/, "");
+  const service = services.find((item) => item.id === id);
+  if (!service) return;
+  service.open = true;
+  if (location.hash !== `#${id}`) service.scrollIntoView({ block: "start" });
 }
 
 window.addEventListener("hashchange", openFromHash);
-if (tabIds.has(location.hash.replace("#", ""))) openFromHash();
+openFromHash();
 
-const navLinks = [...document.querySelectorAll("[data-nav]")];
-const spyTargets = ["uslugi", "wspolpraca", "o-mnie", "mapa", "kontakt"]
-  .map((id) => document.getElementById(id))
-  .filter(Boolean);
+for (const service of services) {
+  // Update the URL on activation, before the native disclosure changes state.
+  // A queued toggle event can arrive after the visitor has followed #kontakt.
+  service.querySelector("summary").addEventListener("click", () => {
+    const hash = `#${service.id}`;
+    if (!service.open && location.hash !== hash) {
+      history.replaceState(null, "", hash);
+    } else if (service.open && location.hash === hash) {
+      history.replaceState(null, "", "#uslugi");
+    }
+  });
+  service.addEventListener("toggle", markCurrent);
+}
 
 function markCurrent() {
-  let current = "";
-  if (window.scrollY >= 40) {
-    const line = window.scrollY + 160;
-    current = "uslugi";
-    spyTargets.forEach((section) => {
-      if (section.offsetTop <= line) current = section.id;
-    });
-    if (current === "uslugi") {
-      const active = tabs.find((tab) => tab.getAttribute("aria-selected") === "true");
-      if (active?.dataset.tab === "szkolenia") current = "szkolenia";
-    }
+  const line = header.offsetHeight + 48;
+  let current = sections.findLast((section) => section.getBoundingClientRect().top <= line);
+  const bounds = training.getBoundingClientRect();
+  if (training.open && bounds.top <= line && bounds.bottom > line) current = training;
+  if (current === activeSection) return;
+  activeSection = current;
+  for (const link of navLinks) {
+    if (link.hash === `#${current?.id}`) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
   }
-  navLinks.forEach((link) => {
-    link.classList.toggle("is-current", link.dataset.nav === current);
-  });
 }
 
 markCurrent();
 window.addEventListener("scroll", markCurrent, { passive: true });
+window.addEventListener("resize", markCurrent);
 
 const regions = [...document.querySelectorAll(".voi[data-voi]")];
 const mapTip = document.querySelector("#map-tip");
@@ -180,8 +136,16 @@ function hideRegion(region) {
 regions.forEach((region) => {
   region.addEventListener("pointerenter", () => showRegion(region));
   region.addEventListener("pointerleave", () => hideRegion(region));
-  region.addEventListener("mousedown", (event) => event.preventDefault());
-  region.addEventListener("click", (event) => event.preventDefault());
+  region.addEventListener("focus", () => showRegion(region));
+  region.addEventListener("blur", () => hideRegion(region));
+  region.addEventListener("click", () => showRegion(region));
+  region.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") hideRegion(region);
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      showRegion(region);
+    }
+  });
 });
 
 document.querySelectorAll("[data-topic]").forEach((button) => {

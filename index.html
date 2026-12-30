@@ -15,330 +15,268 @@
       rel="stylesheet"
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="stylesheet" href="/src/site.css" />
   </head>
-  <body class="min-h-screen">
-    <div class="atmosphere" aria-hidden="true">
-      <div class="atmosphere__glow atmosphere__glow--a"></div>
-      <div class="atmosphere__glow atmosphere__glow--b"></div>
-      <div class="atmosphere__field"></div>
-      <div class="atmosphere__beam"></div>
-    </div>
-
-    <header
-      class="site-header sticky top-0 z-40 flex h-[4.25rem] items-center justify-between gap-4 border-b border-transparent bg-bg/80 px-[clamp(1.25rem,4vw,2.5rem)] backdrop-blur-md"
-    >
-      <a class="flex items-center gap-3 leading-tight text-ink no-underline hover:text-ink" href="#top">
-        <img src="/logo-dawkomierz.png" alt="" width="92" height="40" class="h-10 w-auto shrink-0" />
-        <span class="flex flex-col gap-0.5">
-          <span class="font-display text-[1.15rem] font-semibold tracking-tight">Michał Relich</span>
-          <span class="text-[0.72rem] font-medium tracking-[0.04em] text-muted uppercase">Fizyk Medyczny</span>
-        </span>
-      </a>
-
-      <nav class="nav hidden items-center gap-5 lg:flex" aria-label="Główne">
-        <a class="text-[0.92rem] font-medium text-ink-soft no-underline hover:text-copper" data-nav="uslugi" href="#uslugi">Usługi</a>
-        <a class="text-[0.92rem] font-medium text-ink-soft no-underline hover:text-copper" data-nav="szkolenia" href="#szkolenia">Szkolenia</a>
-        <a class="text-[0.92rem] font-medium text-ink-soft no-underline hover:text-copper" data-nav="mapa" href="#mapa">Mapa</a>
-        <a class="text-[0.92rem] font-medium text-ink-soft no-underline hover:text-copper" data-nav="kontakt" href="#kontakt">Kontakt</a>
-        <a class="whitespace-nowrap text-[0.82rem] font-semibold text-ink no-underline hover:text-copper" href="tel:+48571237970">+48 571 237 970</a>
-        <a
-          class="rounded-[10px] bg-copper px-4 py-2.5 text-[0.92rem] font-medium text-on-copper no-underline transition hover:-translate-y-px hover:bg-copper-deep hover:text-on-copper"
-          href="#kontakt"
-          >Poproś o ofertę</a
-        >
-      </nav>
-
-      <button
-        class="nav-toggle inline-flex h-10 w-10 flex-col justify-center gap-1.5 p-1.5 lg:hidden"
-        type="button"
-        aria-expanded="false"
-        aria-controls="mobile-nav"
-        aria-label="Otwórz menu"
-      >
-        <span class="block h-0.5 w-full rounded bg-ink transition"></span>
-        <span class="block h-0.5 w-full rounded bg-ink transition"></span>
-      </button>
+  <body>
+    <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+      <symbol id="phone" viewBox="0 0 24 24"><path d="M6 3h2l2 5-2 2a14 14 0 0 0 6 6l2-2 5 2v2a3 3 0 0 1-3 3A17 17 0 0 1 3 6a3 3 0 0 1 3-3Z"/></symbol>
+      <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5v6c0 5 4.5 9 8.5 10.5 4-1.5 8.5-5.5 8.5-10.5v-6Z"/><path d="m8.5 11.5 2.5 2.6 5-5"/></symbol>
+    </svg>
+    <header class="site-header">
+      <div class="container-wide header-inner">
+        <a class="brand" href="#top">
+          <img src="/logo-dawkomierz.png" alt="" width="92" height="40" />
+          <span>Michał Relich<small>Fizyk Medyczny</small></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Otwórz menu">
+          <span></span><span></span>
+        </button>
+        <nav id="navigation" aria-label="Główne">
+          <a href="#uslugi" data-nav>Usługi</a>
+          <a href="#szkolenia" data-nav>Szkolenia</a>
+          <a href="#wspolpraca" data-nav>Współpraca</a>
+          <a href="#o-mnie" data-nav>O mnie</a>
+          <a href="#mapa" data-nav>Zasięg</a>
+          <a href="#kontakt" data-nav>Kontakt</a>
+          <a class="nav-phone" href="tel:+48571237970">
+            <svg class="icon" aria-hidden="true"><use href="#phone"/></svg>+48 571 237 970
+          </a>
+          <a class="button button-primary" href="#kontakt">
+            Poproś o ofertę <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+          </a>
+        </nav>
+        <a class="button button-dark" href="#kontakt">
+          Poproś o ofertę <svg class="icon -rotate-45" aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
     </header>
 
-    <div id="mobile-nav" class="flex flex-col gap-1 border-b border-line bg-bg/95 px-5 py-3 lg:hidden" hidden>
-      <a class="border-b border-line py-3 font-medium text-ink no-underline" data-nav="uslugi" href="#uslugi">Usługi</a>
-      <a class="border-b border-line py-3 font-medium text-ink no-underline" data-nav="szkolenia" href="#szkolenia">Szkolenia</a>
-      <a class="border-b border-line py-3 font-medium text-ink no-underline" data-nav="mapa" href="#mapa">Mapa</a>
-      <a class="border-b border-line py-3 font-medium text-ink no-underline" data-nav="kontakt" href="#kontakt">Kontakt</a>
-      <a class="py-3 font-medium text-ink no-underline" href="tel:+48571237970">+48 571 237 970</a>
-    </div>
-
     <main id="top">
-      <section class="relative isolate flex min-h-[32rem] flex-col justify-center overflow-hidden lg:min-h-[38rem]">
-        <div class="hero__wash" aria-hidden="true"></div>
-
-        <div class="relative z-10 mx-auto w-full max-w-[1120px] px-[clamp(1.25rem,5vw,3rem)] py-[clamp(2.5rem,8vh,5rem)]">
-          <p class="reveal mb-5 text-[0.84rem] font-semibold tracking-[0.08em] text-copper uppercase">
-            Fizyk medyczny · IOR typ R
-          </p>
-          <h1 class="reveal mb-6 max-w-[11ch] font-display text-[clamp(2.75rem,9vw,5.4rem)] font-semibold tracking-[-0.035em] leading-[0.98]">
-            Michał Relich
-            <span class="mt-[0.15em] block max-w-none text-[0.42em] font-medium tracking-tight text-ink-soft">Fizyk Medyczny</span>
-          </h1>
-          <p class="reveal mb-8 max-w-xl text-[clamp(1.05rem,2.2vw,1.25rem)] text-ink-soft">
-            Testy, nadzór IOR typ R i szkolenia. Jedna wiadomość — oferta.
-          </p>
-          <div class="reveal mb-7 flex flex-wrap gap-3.5">
-            <a
-              class="inline-flex min-h-12 items-center justify-center rounded-xl bg-copper px-5 py-3 text-[0.95rem] font-semibold text-on-copper no-underline shadow-[0_12px_32px_rgb(0_0_0/0.35)] transition hover:-translate-y-0.5 hover:bg-copper-deep hover:text-on-copper"
-              href="#kontakt"
-              >Poproś o ofertę</a
-            >
-            <a
-              class="inline-flex min-h-12 items-center justify-center rounded-xl border border-line bg-bg/50 px-5 py-3 text-[0.95rem] font-semibold text-ink no-underline backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-copper hover:text-copper"
-              href="#uslugi"
-              >Zobacz zakres</a
-            >
+      <section class="hero">
+        <div class="container-wide hero-layout">
+          <div class="hero-content">
+            <p class="eyebrow">Fizyk medyczny · IOR typ R</p>
+            <h1>Fizyka medyczna<br />i ochrona <span>radiologiczna</span></h1>
+            <p class="intro">
+              Testy aparatury, nadzór IOR i szkolenia dla szpitali, pracowni diagnostycznych i gabinetów stomatologicznych.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#kontakt">
+                Poproś o ofertę <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+              <a class="button button-outline" href="#uslugi">
+                Zobacz zakres <svg class="icon rotate-90" aria-hidden="true"><use href="#arrow"/></svg>
+              </a>
+            </div>
           </div>
-          <p class="reveal m-0 text-[0.92rem] text-muted">Szpitale i prywatne pracownie RTG</p>
-        </div>
-      </section>
-
-      <section class="mx-auto mt-8 max-w-[1120px] px-[clamp(1.25rem,5vw,3rem)]" aria-label="Role">
-        <div class="grid overflow-hidden rounded-[18px] border border-line bg-line sm:grid-cols-2 sm:gap-px">
-          <div class="reveal lift bg-surface/90 p-[clamp(1.5rem,4vw,2.25rem)]">
-            <h2 class="mb-2.5 font-display text-[clamp(1.45rem,3vw,1.85rem)]">Fizyk medyczny</h2>
-            <p class="m-0 max-w-xl text-ink-soft">Medycyna nuklearna, rentgenodiagnostyka, radiologia zabiegowa.</p>
-          </div>
-          <div class="reveal lift bg-surface/90 p-[clamp(1.5rem,4vw,2.25rem)]">
-            <h2 class="mb-2.5 font-display text-[clamp(1.45rem,3vw,1.85rem)]">IOR typ R</h2>
-            <p class="m-0 max-w-xl text-ink-soft">Stały nadzór aparatów RTG i dokumentacja pod kontrolę.</p>
+          <div class="hero-art" aria-hidden="true">
+            <img src="/skaner.svg" alt="" width="720" height="610" />
           </div>
         </div>
       </section>
 
-      <section id="uslugi" class="mx-auto max-w-[1120px] scroll-mt-24 px-[clamp(1.25rem,5vw,3rem)] py-[clamp(3.5rem,9vh,6rem)]">
-        <div class="reveal mb-[clamp(2rem,5vh,3rem)] max-w-xl">
-          <p class="mb-3 text-[0.8rem] font-semibold tracking-[0.1em] text-copper uppercase">Oferta</p>
-          <h2 class="mb-3 font-display text-[clamp(1.85rem,4.5vw,2.75rem)]">Zakres</h2>
-          <p class="text-ink-soft">Szpitale i pracownie RTG.</p>
-        </div>
-
-        <figure class="reveal mb-10 overflow-hidden rounded-[18px] border border-line bg-surface">
-          <div class="scope">
-            <p class="scope__label">Co obejmuje oferta</p>
-            <ol class="scope__list">
-              <li>
-                <span class="scope__n">01</span>
-                <strong>Testy</strong>
-                <span>Podstawowe: geometria, dawka, obraz. Akceptacyjne przy odbiorze aparatu.</span>
-              </li>
-              <li>
-                <span class="scope__n">02</span>
-                <strong>IOR typ R i IOR-3</strong>
-                <span>Nadzór aparatów RTG oraz pracowni medycyny nuklearnej.</span>
-              </li>
-              <li>
-                <span class="scope__n">03</span>
-                <strong>Szkolenia</strong>
-                <span>Spektroskopia, fMRI, rezonans serca, protokoły. Ochrona radiologiczna pacjenta.</span>
-              </li>
-              <li>
-                <span class="scope__n">04</span>
-                <strong>Opieka</strong>
-                <span>Dozymetria, osłony i zezwolenia, SZJ, stały nadzór FM i IOR.</span>
-              </li>
-            </ol>
-          </div>
-        </figure>
-
+      <section id="uslugi" class="container-wide section">
         <div class="reveal">
-          <div
-            class="offer-tabs flex gap-6 overflow-x-auto border-b border-line"
-            role="tablist"
-            aria-label="Zakres oferty"
-            data-tabs
-          >
-            <button class="offer-tab shrink-0" type="button" role="tab" id="tab-testy" data-tab="testy" aria-controls="panel-testy" aria-selected="true" tabindex="0">
-              Testy podstawowe
-            </button>
-            <button class="offer-tab shrink-0" type="button" role="tab" id="tab-ior" data-tab="ior" aria-controls="panel-ior" aria-selected="false" tabindex="-1">
-              IOR typ R i IOR-3
-            </button>
-            <button class="offer-tab shrink-0" type="button" role="tab" id="tab-pet" data-tab="pet" aria-controls="pet" aria-selected="false" tabindex="-1">
-              PET i SPECT
-            </button>
-            <button class="offer-tab shrink-0" type="button" role="tab" id="tab-szkolenia" data-tab="szkolenia" aria-controls="szkolenia" aria-selected="false" tabindex="-1">
-              Szkolenia
-            </button>
-            <button class="offer-tab shrink-0" type="button" role="tab" id="tab-pozostale" data-tab="pozostale" aria-controls="panel-pozostale" aria-selected="false" tabindex="-1">
-              Pozostałe
-            </button>
-            <button class="offer-tab shrink-0" type="button" role="tab" id="tab-stomatologia" data-tab="stomatologia" aria-controls="stomatologia" aria-selected="false" tabindex="-1">
-              Stomatologia
-            </button>
-          </div>
-
-          <div class="offer-panel" role="tabpanel" id="panel-testy" data-panel="testy" aria-labelledby="tab-testy">
-            <div class="grid gap-8 pt-8 lg:grid-cols-2">
-              <div>
-                <h3 class="mb-4 font-display text-[clamp(1.35rem,3vw,1.85rem)]">Testy podstawowe</h3>
-                <ul class="grid gap-3">
-                  <li class="point">Geometria pola i wiązki</li>
-                  <li class="point">Powtarzalność dawki</li>
-                  <li class="point">Jakość obrazu</li>
-                  <li class="point">Kratka i AEC</li>
-                </ul>
-              </div>
-              <div>
-                <h3 class="mb-4 font-display text-[clamp(1.35rem,3vw,1.85rem)]">Testy akceptacyjne</h3>
-                <ul class="grid gap-3">
-                  <li class="point">Odbiór nowego lub wymienionego aparatu</li>
-                  <li class="point">Porównanie ze specyfikacją</li>
-                  <li class="point">Dokument do akt pracowni</li>
-                </ul>
-                <a class="mt-5 inline-flex font-semibold text-copper no-underline hover:text-copper-deep" href="#kontakt">Poproś o termin</a>
-              </div>
-            </div>
-          </div>
-
-          <div class="offer-panel" role="tabpanel" id="panel-ior" data-panel="ior" aria-labelledby="tab-ior" hidden>
-            <div class="grid gap-4 pt-8 lg:grid-cols-2">
-              <article class="lift rounded-[16px] border border-line bg-surface p-6">
-                <h3 class="mb-4 font-display text-[1.35rem]">IOR typ R</h3>
-                <ul class="grid gap-3">
-                  <li class="point">Nadzór aparatów RTG</li>
-                  <li class="point">Instrukcje i procedury awaryjne</li>
-                  <li class="point">Dozymetria personelu i osłony</li>
-                  <li class="point">Testy podstawowe</li>
-                  <li class="point">Dokumentacja pod kontrolę</li>
-                  <li class="point">Obecność przy kontroli</li>
-                </ul>
-              </article>
-              <article class="lift rounded-[16px] border border-line bg-surface p-6">
-                <h3 class="mb-4 font-display text-[1.35rem]">IOR-3</h3>
-                <ul class="grid gap-3">
-                  <li class="point">Nadzór pracowni medycyny nuklearnej</li>
-                  <li class="point">Źródła otwarte i zamknięte</li>
-                  <li class="point">Skażenia, odpady, dozymetria personelu</li>
-                  <li class="point">Dokumentacja i zezwolenia</li>
-                  <li class="point">Obecność przy kontroli</li>
-                </ul>
-              </article>
-              <a class="font-semibold text-copper no-underline hover:text-copper-deep lg:col-span-2" href="#kontakt">Opisz pracownię</a>
-            </div>
-          </div>
-
-          <div class="offer-panel scroll-mt-28" role="tabpanel" id="pet" data-panel="pet" aria-labelledby="tab-pet" hidden>
-            <div class="grid gap-4 pt-8 lg:grid-cols-2">
-              <article class="lift rounded-[16px] border border-line bg-surface p-6">
-                <p class="mb-2 text-[0.78rem] font-semibold tracking-[0.08em] text-copper uppercase">Gamma-kamera</p>
-                <h3 class="mb-4 font-display text-[1.35rem]">SPECT i SPECT/CT</h3>
-                <ul class="grid gap-3">
-                  <li class="point">Jednorodność, rozdzielczość, czułość</li>
-                  <li class="point">Centrum obrotu</li>
-                  <li class="point">Testy podstawowe i akceptacyjne</li>
-                </ul>
-              </article>
-              <article class="lift rounded-[16px] border border-line bg-surface p-6">
-                <p class="mb-2 text-[0.78rem] font-semibold tracking-[0.08em] text-copper uppercase">Skaner</p>
-                <h3 class="mb-4 font-display text-[1.35rem]">PET i PET/CT</h3>
-                <ul class="grid gap-3">
-                  <li class="point">Kalibracja i jednorodność</li>
-                  <li class="point">Korekcja tłumienia, jakość obrazu</li>
-                  <li class="point">Testy podstawowe i akceptacyjne</li>
-                </ul>
-              </article>
-              <ul class="grid gap-3 sm:grid-cols-3 lg:col-span-2">
-                <li class="point">Dozymetria pacjenta i personelu</li>
-                <li class="point">Procedury badań</li>
-                <li class="point">Kontrola jakości aparatury</li>
+          <p class="eyebrow">Oferta</p>
+          <h2>Zakres usług</h2>
+        </div>
+        <div class="services">
+          <details class="service reveal" id="testy">
+            <summary>
+              <svg class="icon service-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V4h4m10 0h4v4M3 16v4h4m10 0h4v-4M2 12h20"/><circle cx="12" cy="12" r="5"/></svg>
+              <strong>Testy aparatury RTG</strong>
+              <span>Testy podstawowe i akceptacyjne. Geometria, dawka i jakość obrazu.</span>
+            </summary>
+            <div class="service-info">
+              <h3>Testy podstawowe</h3>
+              <ul>
+                <li>Geometria pola i wiązki</li>
+                <li>Powtarzalność dawki</li>
+                <li>Jakość obrazu</li>
+                <li>Kratka i AEC</li>
               </ul>
-              <a class="font-semibold text-copper no-underline hover:text-copper-deep lg:col-span-2" href="#kontakt">Zapytaj o pracownię</a>
+              <h3>Testy akceptacyjne</h3>
+              <ul>
+                <li>Odbiór nowego lub wymienionego aparatu</li>
+                <li>Porównanie ze specyfikacją</li>
+                <li>Dokument do akt pracowni</li>
+              </ul>
+              <a href="#kontakt">Poproś o termin</a>
             </div>
-          </div>
-
-          <div class="offer-panel scroll-mt-28" role="tabpanel" id="szkolenia" data-panel="szkolenia" aria-labelledby="tab-szkolenia" hidden>
-            <div class="grid gap-4 pt-8 lg:grid-cols-2">
-              <article class="lift rounded-[16px] border border-line bg-surface p-6">
-                <p class="mb-2 text-[0.78rem] font-semibold tracking-[0.08em] text-copper uppercase">Rezonans magnetyczny</p>
-                <h3 class="mb-4 font-display text-[1.35rem]">Na konsoli</h3>
-                <ul class="grid gap-3">
-                  <li class="point">Spektroskopia</li>
-                  <li class="point">fMRI</li>
-                  <li class="point">Rezonans serca</li>
-                  <li class="point">Protokoły u wszystkich producentów</li>
-                </ul>
-              </article>
-              <article class="lift rounded-[16px] border border-line bg-surface p-6">
-                <p class="mb-2 text-[0.78rem] font-semibold tracking-[0.08em] text-copper uppercase">Pracownia RTG</p>
-                <h3 class="mb-4 font-display text-[1.35rem]">Ochrona radiologiczna pacjenta</h3>
-                <ul class="grid gap-3">
-                  <li class="point">Uzasadnienie i optymalizacja</li>
-                  <li class="point">Kolimacja, fluoroskopia, powtórzenia</li>
-                  <li class="point">Dzieci i ciąża</li>
-                  <li class="point">Poziomy referencyjne i dokumentacja</li>
-                </ul>
-              </article>
-              <a class="font-semibold text-copper no-underline hover:text-copper-deep lg:col-span-2" href="#kontakt">Zapytaj o termin</a>
+          </details>
+          <details class="service reveal" id="ior">
+            <summary>
+              <svg class="icon service-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#shield"/></svg>
+              <strong>IOR typ R i IOR-3</strong>
+              <span>Nadzór nad aparatami RTG i pracowniami medycyny nuklearnej.</span>
+            </summary>
+            <div class="service-info">
+              <h3>IOR typ R</h3>
+              <ul>
+                <li>Nadzór aparatów RTG</li>
+                <li>Instrukcje i procedury awaryjne</li>
+                <li>Dozymetria personelu i osłony</li>
+                <li>Testy podstawowe</li>
+                <li>Dokumentacja pod kontrolę</li>
+                <li>Obecność przy kontroli</li>
+              </ul>
+              <h3>IOR-3</h3>
+              <ul>
+                <li>Nadzór pracowni medycyny nuklearnej</li>
+                <li>Źródła otwarte i zamknięte</li>
+                <li>Skażenia, odpady, dozymetria personelu</li>
+                <li>Dokumentacja i zezwolenia</li>
+                <li>Obecność przy kontroli</li>
+              </ul>
+              <a href="#kontakt">Opisz pracownię</a>
             </div>
-          </div>
+          </details>
+          <details class="service reveal" id="pet">
+            <summary>
+              <svg class="icon service-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.5"/><ellipse cx="12" cy="12" rx="10.5" ry="4.5" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="10.5" ry="4.5" transform="rotate(-45 12 12)"/></svg>
+              <strong>PET i SPECT</strong>
+              <span>Testy, kalibracja i kontrola jakości aparatury w medycynie nuklearnej.</span>
+            </summary>
+            <div class="service-info">
+              <p>Gamma-kamera</p>
+              <h3>SPECT i SPECT/CT</h3>
+              <ul>
+                <li>Jednorodność, rozdzielczość, czułość</li>
+                <li>Centrum obrotu</li>
+                <li>Testy podstawowe i akceptacyjne</li>
+              </ul>
+              <p>Skaner</p>
+              <h3>PET i PET/CT</h3>
+              <ul>
+                <li>Kalibracja i jednorodność</li>
+                <li>Korekcja tłumienia, jakość obrazu</li>
+                <li>Testy podstawowe i akceptacyjne</li>
+              </ul>
+              <ul>
+                <li>Dozymetria pacjenta i personelu</li>
+                <li>Procedury badań</li>
+                <li>Kontrola jakości aparatury</li>
+              </ul>
+              <a href="#kontakt">Zapytaj o pracownię</a>
+            </div>
+          </details>
+          <details class="service reveal" id="szkolenia">
+            <summary>
+              <svg class="icon service-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2v6q6 5 12 0v-6m4-2v7"/></svg>
+              <strong>Szkolenia</strong>
+              <span>Rezonans magnetyczny na konsoli i ochrona radiologiczna pacjenta.</span>
+            </summary>
+            <div class="service-info">
+              <p>Rezonans magnetyczny</p>
+              <h3>Na konsoli</h3>
+              <ul>
+                <li>Spektroskopia</li>
+                <li>fMRI</li>
+                <li>Rezonans serca</li>
+                <li>Protokoły u wszystkich producentów</li>
+              </ul>
+              <p>Pracownia RTG</p>
+              <h3>Ochrona radiologiczna pacjenta</h3>
+              <ul>
+                <li>Uzasadnienie i optymalizacja</li>
+                <li>Kolimacja, fluoroskopia, powtórzenia</li>
+                <li>Dzieci i ciąża</li>
+                <li>Poziomy referencyjne i dokumentacja</li>
+              </ul>
+              <a href="#kontakt">Zapytaj o termin</a>
+            </div>
+          </details>
+          <details class="service reveal" id="pozostale">
+            <summary>
+              <svg class="icon service-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="18" rx="2"/><rect x="9" y="2" width="6" height="4" rx="1" fill="white"/><path d="M9 11h6m-6 4h6"/></svg>
+              <strong>Opieka i dokumentacja</strong>
+              <span>Dozymetria, osłony i zezwolenia, SZJ, stały nadzór FM i IOR.</span>
+            </summary>
+            <div class="service-info">
+              <ul>
+                <li>Dozymetria i pomiary mocy dawki</li>
+                <li>Projekty osłon i zezwolenia</li>
+                <li>SZJ, audyty, dokumentacja</li>
+                <li>Stały nadzór FM, IOR typ R i IOR-3</li>
+                <li>Procedury radiologiczne</li>
+              </ul>
+              <a href="#kontakt">Poproś o ofertę</a>
+            </div>
+          </details>
+          <details class="service reveal" id="stomatologia">
+            <summary>
+              <svg class="icon service-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4C6 1 1 5 4 11c2 4 1 10 4 10 2 0 1-7 4-7s2 7 4 7c3 0 2-6 4-10 3-6-2-10-8-7ZM8 6l5 1"/></svg>
+              <strong>Stomatologia</strong>
+              <span>Testy aparatów i ochrona radiologiczna w gabinecie stomatologicznym.</span>
+            </summary>
+            <div class="service-info">
+              <h3>Gabinet stomatologiczny</h3>
+              <ul>
+                <li>Testy podstawowe: geometria, dawka, obraz, kratka i AEC</li>
+                <li>Testy akceptacyjne przy odbiorze aparatu</li>
+                <li>IOR typ R, gdy gabinet go potrzebuje</li>
+                <li>Dozymetria, osłony i zezwolenia</li>
+                <li>SZJ, audyty, dokumentacja</li>
+                <li>Stały nadzór FM i IOR</li>
+                <li>Procedury radiologiczne</li>
+              </ul>
+              <a href="#kontakt">Zapytaj o gabinet</a>
+            </div>
+          </details>
+        </div>
+      </section>
 
-          <div class="offer-panel" role="tabpanel" id="panel-pozostale" data-panel="pozostale" aria-labelledby="tab-pozostale" hidden>
-            <ul class="grid gap-3 pt-8 sm:grid-cols-2">
-              <li class="point">Dozymetria i pomiary mocy dawki</li>
-              <li class="point">Projekty osłon i zezwolenia</li>
-              <li class="point">SZJ, audyty, dokumentacja</li>
-              <li class="point">Stały nadzór FM, IOR typ R i IOR-3</li>
-              <li class="point">Procedury radiologiczne</li>
+      <section id="wspolpraca" class="process section">
+        <div class="container-wide">
+          <p class="eyebrow reveal">Współpraca</p>
+          <h2 class="reveal">Trzy kroki do realizacji</h2>
+          <ol>
+            <li class="reveal">
+              <h3>Wiadomość</h3>
+              <p>Aparat, termin, temat zapytania.</p>
+            </li>
+            <li class="reveal">
+              <h3>Oferta</h3>
+              <p>Zakres usług i termin.</p>
+            </li>
+            <li class="reveal">
+              <h3>Realizacja</h3>
+              <p>Pomiary, dokumenty lub szkolenie.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="o-mnie" class="container-wide section split">
+        <div class="reveal">
+          <p class="eyebrow">O mnie</p>
+          <h2>Michał Relich</h2>
+          <p class="intro">Fizyk medyczny i Inspektor Ochrony Radiologicznej typ R.</p>
+        </div>
+        <div class="roles reveal">
+          <article>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+            <h3>Fizyk medyczny</h3>
+            <p>Medycyna nuklearna, rentgenodiagnostyka, radiologia zabiegowa.</p>
+          </article>
+          <article>
+            <svg class="icon" aria-hidden="true"><use href="#shield"/></svg>
+            <h3>IOR typ R</h3>
+            <p>Stały nadzór aparatów RTG i dokumentacja pod kontrolę.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="mapa" class="map-band section">
+        <div class="container-wide split">
+          <div class="reveal">
+            <p class="eyebrow">Zasięg współpracy</p>
+            <h2>Województwa,<br />w których pracuję</h2>
+            <ul class="legend">
+              <li>Usługi dostępne</li>
+              <li>Wyższe wynagrodzenie ze względu na dojazd</li>
             </ul>
-          </div>
-
-          <div class="offer-panel scroll-mt-28" role="tabpanel" id="stomatologia" data-panel="stomatologia" aria-labelledby="tab-stomatologia" hidden>
-            <div class="pt-8">
-              <h3 class="mb-4 font-display text-[clamp(1.35rem,3vw,1.85rem)]">Gabinet stomatologiczny</h3>
-              <ul class="grid gap-3 sm:grid-cols-2">
-                <li class="point">Testy podstawowe: geometria, dawka, obraz, kratka i AEC</li>
-                <li class="point">Testy akceptacyjne przy odbiorze aparatu</li>
-                <li class="point">IOR typ R, gdy gabinet go potrzebuje</li>
-                <li class="point">Dozymetria, osłony i zezwolenia</li>
-                <li class="point">SZJ, audyty, dokumentacja</li>
-                <li class="point">Stały nadzór FM i IOR</li>
-                <li class="point">Procedury radiologiczne</li>
-              </ul>
-              <a class="mt-5 inline-flex font-semibold text-copper no-underline hover:text-copper-deep" href="#kontakt">Zapytaj o gabinet</a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="wspolpraca" class="mx-auto max-w-[1120px] scroll-mt-24 px-[clamp(1.25rem,5vw,3rem)] py-[clamp(2.5rem,6vh,4rem)]">
-        <h2 class="reveal mb-5 font-display text-[clamp(1.6rem,3.5vw,2.2rem)]">Trzy kroki</h2>
-        <ol class="grid gap-4 md:grid-cols-3">
-          <li class="reveal lift grid gap-1 rounded-[14px] border border-line bg-surface p-5">
-            <strong class="font-display text-[1.15rem] font-semibold">1. Wiadomość</strong>
-            <span class="text-ink-soft">Aparat, termin, temat.</span>
-          </li>
-          <li class="reveal lift grid gap-1 rounded-[14px] border border-line bg-surface p-5">
-            <strong class="font-display text-[1.15rem] font-semibold">2. Oferta</strong>
-            <span class="text-ink-soft">Zakres i termin.</span>
-          </li>
-          <li class="reveal lift grid gap-1 rounded-[14px] border border-line bg-surface p-5">
-            <strong class="font-display text-[1.15rem] font-semibold">3. Realizacja</strong>
-            <span class="text-ink-soft">Pomiary, dokumenty, szkolenie.</span>
-          </li>
-        </ol>
-      </section>
-
-      <section id="o-mnie" class="mx-auto max-w-[1120px] scroll-mt-24 px-[clamp(1.25rem,5vw,3rem)] py-[clamp(2rem,5vh,3rem)]">
-        <div class="reveal max-w-xl">
-          <p class="mb-3 text-[0.8rem] font-semibold tracking-[0.1em] text-copper uppercase">O mnie</p>
-          <h2 class="mb-3 font-display text-[clamp(1.6rem,3.5vw,2.2rem)]">Fizyk medyczny i IOR typ R</h2>
-          <p class="m-0 text-ink-soft">Kilka szpitali, różne obszary.</p>
-        </div>
-      </section>
-
-      <section id="mapa" class="map-band scroll-mt-24 border-y border-line">
-        <div class="mx-auto max-w-[1120px] px-[clamp(1.25rem,5vw,3rem)] py-[clamp(2.5rem,6vh,4rem)]">
-          <div class="reveal mb-6">
-            <p class="mb-3 text-[0.8rem] font-semibold tracking-[0.1em] text-copper uppercase">Zasięg współpracy</p>
-            <h2 class="m-0 font-display text-[clamp(1.6rem,3.5vw,2.2rem)]">Województwa,<br />w których pracuję</h2>
           </div>
           <div class="poland reveal" id="poland-map">
             <svg viewBox="0 0 720 760" role="group" aria-label="Mapa województw">
@@ -367,25 +305,25 @@
         </div>
       </section>
 
-      <section id="kontakt" class="mx-auto max-w-[1120px] scroll-mt-24 px-[clamp(1.25rem,5vw,3rem)] py-[clamp(3.5rem,9vh,6rem)]">
+      <section id="kontakt" class="container-wide section">
         <div class="grid items-start gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
-          <div class="reveal">
-            <p class="mb-3 text-[0.8rem] font-semibold tracking-[0.1em] text-copper uppercase">Kontakt</p>
-            <h2 class="mb-3 font-display text-[clamp(1.85rem,4vw,2.6rem)]">Napisz</h2>
-            <p class="max-w-md text-ink-soft">Oddzwonię z zakresem i terminem.</p>
+          <div class="reveal lg:sticky lg:top-32">
+            <p class="eyebrow">Kontakt</p>
+            <h2>Poproś o ofertę</h2>
+            <p class="intro">Oddzwonię z zakresem i terminem.</p>
             <ul class="mt-7 grid gap-4">
               <li class="grid gap-1">
                 <span class="text-[0.78rem] font-semibold tracking-[0.08em] text-muted uppercase">Telefon</span>
-                <a class="text-[1.35rem] font-semibold text-ink no-underline hover:text-copper" href="tel:+48571237970">+48 571 237 970</a>
+                <a class="text-[1.35rem] font-semibold text-ink no-underline hover:text-teal" href="tel:+48571237970">+48 571 237 970</a>
               </li>
               <li class="grid gap-1">
                 <span class="text-[0.78rem] font-semibold tracking-[0.08em] text-muted uppercase">E-mail</span>
-                <a class="text-[1.15rem] font-semibold break-all text-ink no-underline hover:text-copper" href="mailto:biuro.relich@gmail.com">biuro.relich@gmail.com</a>
+                <a class="text-[1.15rem] font-semibold wrap-anywhere text-ink no-underline hover:text-teal" href="mailto:biuro.relich@gmail.com">biuro.relich@gmail.com</a>
               </li>
             </ul>
           </div>
 
-          <form class="reveal relative grid gap-4 rounded-[18px] border border-line bg-surface p-[clamp(1.35rem,3vw,1.85rem)] shadow-soft" id="contact-form" novalidate>
+          <form class="reveal relative grid gap-4" id="contact-form" novalidate>
             <div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
               <label>
                 Zostaw to pole puste
@@ -405,31 +343,31 @@
             </div>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               Imię i nazwisko
-              <input class="w-full rounded-xl border border-line bg-bg px-4 py-3 font-sans text-ink transition focus:border-copper focus:outline-none" type="text" name="name" autocomplete="name" required />
+              <input type="text" name="name" autocomplete="name" required />
               <span class="field-error"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               E-mail
-              <input class="w-full rounded-xl border border-line bg-bg px-4 py-3 font-sans text-ink transition focus:border-copper focus:outline-none" type="email" name="email" autocomplete="email" required />
+              <input type="email" name="email" autocomplete="email" required />
               <span class="field-error"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
-              Telefon <span class="font-normal text-muted">(opcjonalnie)</span>
-              <input class="w-full rounded-xl border border-line bg-bg px-4 py-3 font-sans text-ink transition focus:border-copper focus:outline-none" type="tel" name="phone" autocomplete="tel" />
+              <span>Telefon <span class="font-normal text-muted">(opcjonalnie)</span></span>
+              <input type="tel" name="phone" autocomplete="tel" />
               <span class="field-error"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               Placówka / temat
-              <input class="w-full rounded-xl border border-line bg-bg px-4 py-3 font-sans text-ink transition focus:border-copper focus:outline-none" type="text" name="subject" autocomplete="organization" />
+              <input type="text" name="subject" autocomplete="organization" />
               <span class="field-error"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               Wiadomość
-              <textarea class="w-full rounded-xl border border-line bg-bg px-4 py-3 font-sans text-ink transition focus:border-copper focus:outline-none" name="message" rows="4" required placeholder="Aparat, termin, temat szkolenia."></textarea>
+              <textarea name="message" rows="4" required placeholder="Aparat, termin, temat szkolenia."></textarea>
               <span class="field-error"></span>
             </label>
             <button
-              class="mt-1 inline-flex min-h-12 w-fit cursor-pointer items-center justify-center rounded-xl border-0 bg-copper px-5 py-3 font-sans text-[0.95rem] font-semibold text-on-copper transition hover:-translate-y-0.5 hover:bg-copper-deep disabled:cursor-wait disabled:opacity-70"
+              class="button button-primary justify-self-start"
               type="submit"
             >
               Wyślij zapytanie
@@ -440,14 +378,14 @@
       </section>
     </main>
 
-    <footer class="mx-auto grid max-w-[1120px] gap-4 border-t border-line px-[clamp(1.25rem,5vw,3rem)] pt-10 pb-12 text-[0.92rem] text-muted sm:grid-cols-[1.2fr_1fr] sm:items-end">
+    <footer class="container-wide grid gap-4 border-t border-line py-10 text-sm text-muted sm:grid-cols-[1.2fr_1fr] sm:items-end">
       <div class="grid gap-1">
         <strong class="font-semibold text-ink">Michał Relich Fizyk Medyczny</strong>
         <span>CEIDG · NIP 9581724594</span>
       </div>
       <div class="flex flex-wrap gap-x-6 gap-y-3">
-        <a class="font-medium text-ink-soft no-underline hover:text-copper" href="tel:+48571237970">+48 571 237 970</a>
-        <a class="font-medium text-ink-soft no-underline hover:text-copper" href="mailto:biuro.relich@gmail.com">biuro.relich@gmail.com</a>
+        <a class="font-medium text-ink-soft no-underline hover:text-teal" href="tel:+48571237970">+48 571 237 970</a>
+        <a class="font-medium text-ink-soft no-underline hover:text-teal" href="mailto:biuro.relich@gmail.com">biuro.relich@gmail.com</a>
       </div>
       <p class="m-0 text-[0.88rem] text-ink-soft sm:col-span-2">© 2026 Michał Relich Fizyk Medyczny</p>
     </footer>

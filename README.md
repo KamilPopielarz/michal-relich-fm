@@ -68,11 +68,19 @@ Tabele powstają przy pierwszym zapisie aparatu. `wrangler d1 migrations apply` 
 
 ## Stack
 
-Vite · Tailwind CSS v4 · Fraunces + Sora
+Vite · Tailwind CSS v4 · JavaScript bez frameworka. Strona ofertowa używa Sory i `src/site.css`. Ciemny motyw panelu pozostaje w `src/style.css` i `src/testy/testy.css`.
+
+## Sprawdzenie strony ofertowej
+
+- Uruchom `npm test` i `npm run build`, a do sprawdzenia interakcji użyj `npm run dev`.
+- Otwórz bezpośrednio `http://127.0.0.1:5173/#szkolenia`. Karta powinna być rozwinięta, a próba wysłania pustego formularza powinna wskazać wymagane pola bez wysyłki.
+- Sprawdź karty również pod `#testy`, `#ior`, `#pet`, `#pozostale` i `#stomatologia`. Można je rozwinąć klawiszem Enter lub spacją.
+- Na zamkniętej karcie naciśnij kolejno Enter, Tab, Enter. Strona powinna przewinąć się do formularza, a adres powinien kończyć się na `#kontakt`.
+- Na wąskim ekranie sprawdź menu po przewinięciu strony i zamknięcie klawiszem Escape. Przy włączonym ograniczeniu ruchu treść powinna być widoczna bez animacji i płynnego przewijania.
 
 ## Grafika
 
 Strona nie używa zdjęć stockowych ani innych obrazów, których Michał nie jest właścicielem.
 
-- Pasek nad zakładkami oferty to schemat zakresu w CSS.
+- Ilustracja skanera w sekcji otwierającej: autorska grafika wektorowa `public/skaner.svg`.
 - Mapa: województwa, obrys z [polska-geojson](https://github.com/ppatrzyk/polska-geojson).
