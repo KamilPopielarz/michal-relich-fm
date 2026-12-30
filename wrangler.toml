@@ -14,3 +14,6 @@ binding = "TESTY_DB"
 database_name = "michal-relich-testy"
 database_id = "f6a9d797-60b3-4c7d-8f06-c32098bc6d18"
 migrations_dir = "migrations"
+
+# Podgląd strony ofertowej bez podłączania produkcyjnej bazy protokołów.
+[previews]
