@@ -5,6 +5,11 @@ const toggle = document.querySelector(".nav-toggle");
 const navigation = document.querySelector("#navigation");
 const form = document.querySelector("#contact-form");
 const statusEl = document.querySelector("#form-status");
+const toast = document.querySelector("#toast");
+const submitButton = form?.querySelector('[type="submit"]');
+const submitLabel = submitButton?.textContent.trim() ?? "";
+let sending = false;
+let toastTimer = 0;
 
 function setMenu(open) {
   if (toggle.getAttribute("aria-expanded") === String(open)) return;
@@ -88,9 +93,27 @@ function markCurrent() {
   }
 }
 
+function markHeader() {
+  header.classList.toggle("is-scrolled", window.scrollY > 8);
+}
+
 markCurrent();
-window.addEventListener("scroll", markCurrent, { passive: true });
+markHeader();
+window.addEventListener("scroll", () => {
+  markCurrent();
+  markHeader();
+}, { passive: true });
 window.addEventListener("resize", markCurrent);
+
+const faqItems = [...document.querySelectorAll("#faq details")];
+for (const item of faqItems) {
+  item.addEventListener("toggle", () => {
+    if (!item.open) return;
+    for (const other of faqItems) {
+      if (other !== item) other.open = false;
+    }
+  });
+}
 
 const regions = [...document.querySelectorAll(".voi[data-voi]")];
 const mapTip = document.querySelector("#map-tip");
@@ -148,18 +171,63 @@ regions.forEach((region) => {
   });
 });
 
-document.querySelectorAll("[data-topic]").forEach((button) => {
+function topicButtons() {
+  return [...document.querySelectorAll("#contact-form [data-topic]")];
+}
+
+function chooseTopic(topic) {
+  const input = form?.querySelector('[name="topic"]');
+  if (input) input.value = topic || "";
+  for (const button of topicButtons()) {
+    button.setAttribute("aria-pressed", String(Boolean(topic) && button.dataset.topic === topic));
+  }
+}
+
+topicButtons().forEach((button) => {
   button.addEventListener("click", () => {
-    const subject = form?.querySelector('[name="subject"]');
-    if (!subject) return;
     const on = button.getAttribute("aria-pressed") === "true";
-    document.querySelectorAll("[data-topic]").forEach((item) => item.setAttribute("aria-pressed", "false"));
-    if (!on) {
-      button.setAttribute("aria-pressed", "true");
-      subject.value = button.dataset.topic;
-      clearField(subject);
-    } else {
-      subject.value = "";
+    chooseTopic(on ? "" : button.dataset.topic);
+  });
+});
+
+document.querySelectorAll('.service a[data-topic]').forEach((link) => {
+  link.addEventListener("click", () => chooseTopic(link.dataset.topic));
+});
+
+function showToast(message) {
+  if (!toast) return;
+  toast.hidden = false;
+  toast.textContent = message;
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(() => {
+    toast.hidden = true;
+  }, 2400);
+}
+
+async function copyValue(value) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(value);
+    return;
+  }
+  const area = document.createElement("textarea");
+  area.value = value;
+  area.setAttribute("readonly", "");
+  area.style.position = "fixed";
+  area.style.left = "-9999px";
+  document.body.append(area);
+  area.select();
+  const copied = document.execCommand("copy");
+  area.remove();
+  if (!copied) throw new Error("copy failed");
+}
+
+document.querySelectorAll("[data-copy]").forEach((button) => {
+  button.addEventListener("click", async () => {
+    try {
+      await copyValue(button.dataset.copy);
+      showToast(button.dataset.copied || "Skopiowano.");
+    } catch {
+      showToast("Nie udało się skopiować. Zaznacz tekst i skopiuj go ręcznie.");
     }
   });
 });
@@ -190,8 +258,23 @@ function validateField(input) {
     setField(input, "Podaj adres e-mail, na który mogę odpisać.");
     return false;
   }
+  if (input.type === "tel" && value) {
+    const digits = value.replace(/\D/g, "");
+    if (digits.length < 7 || digits.length > 15 || !/^[+\d\s()./-]+$/.test(value)) {
+      setField(input, "Podaj numer telefonu albo zostaw to pole puste.");
+      return false;
+    }
+  }
   clearField(input);
   return true;
+}
+
+function setSending(active) {
+  sending = active;
+  if (!form || !submitButton) return;
+  form.setAttribute("aria-busy", String(active));
+  submitButton.disabled = active;
+  submitButton.textContent = active ? "Wysyłanie…" : submitLabel;
 }
 
 if (form && statusEl) {
@@ -206,18 +289,20 @@ if (form && statusEl) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (sending) return;
     const data = new FormData(form);
-    const fields = [...form.querySelectorAll("input, textarea")].filter((input) => input.name);
+    const fields = [...form.querySelectorAll("input, textarea")].filter((input) => input.name && input.type !== "hidden");
     const ok = fields.map((input) => validateField(input)).every(Boolean);
     const name = String(data.get("name") || "").trim();
     const email = String(data.get("email") || "").trim();
     const phone = String(data.get("phone") || "").trim();
-    const subject = String(data.get("subject") || "").trim();
+    const topic = String(data.get("topic") || "").trim();
+    const facility = String(data.get("facility") || "").trim();
     const message = String(data.get("message") || "").trim();
 
     if (!ok) {
       statusEl.className = "form-status is-err m-0 min-h-[1.4em] text-[0.92rem]";
-      statusEl.textContent = "Uzupełnij zaznaczone pola.";
+      statusEl.textContent = "Popraw zaznaczone pola.";
       fields.find((input) => input.getAttribute("aria-invalid") === "true")?.focus();
       return;
     }
@@ -225,23 +310,22 @@ if (form && statusEl) {
     const botcheck = String(data.get("botcheck") || "").trim();
     if (botcheck) {
       form.reset();
-      document.querySelectorAll("[data-topic]").forEach((item) => item.setAttribute("aria-pressed", "false"));
+      chooseTopic("");
       statusEl.className = "form-status is-ok m-0 min-h-[1.4em] text-[0.92rem]";
       statusEl.textContent = "Dziękuję. Zapytanie dotarło — odezwę się osobiście.";
       return;
     }
 
-    const body = payloadZapytania({ name, email, phone, subject, message }, import.meta.env.WEB3FORMS_ACCESS_KEY);
+    const body = payloadZapytania({ name, email, phone, topic, facility, message }, import.meta.env.WEB3FORMS_ACCESS_KEY);
     if (!body) {
       statusEl.className = "form-status is-err m-0 min-h-[1.4em] text-[0.92rem]";
       statusEl.textContent = KOMUNIKAT_BEZ_WYSYLKI;
       return;
     }
 
-    const submit = form.querySelector('[type="submit"]');
     statusEl.className = "form-status m-0 min-h-[1.4em] text-[0.92rem] text-teal";
     statusEl.textContent = "Wysyłanie…";
-    if (submit) submit.disabled = true;
+    setSending(true);
 
     try {
       const res = await fetch(ADRES_WYSYLKI, {
@@ -252,14 +336,14 @@ if (form && statusEl) {
       const payload = await res.json().catch(() => ({}));
       if (!res.ok || payload.success !== true) throw new Error("send failed");
       form.reset();
-      document.querySelectorAll("[data-topic]").forEach((item) => item.setAttribute("aria-pressed", "false"));
+      chooseTopic("");
       statusEl.className = "form-status is-ok m-0 min-h-[1.4em] text-[0.92rem]";
       statusEl.textContent = "Dziękuję. Zapytanie dotarło — odezwę się osobiście.";
     } catch {
       statusEl.className = "form-status is-err m-0 min-h-[1.4em] text-[0.92rem]";
       statusEl.textContent = KOMUNIKAT_BEZ_WYSYLKI;
     } finally {
-      if (submit) submit.disabled = false;
+      setSending(false);
     }
   });
 }

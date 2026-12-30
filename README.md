@@ -77,6 +77,7 @@ Vite · Tailwind CSS v4 · JavaScript bez frameworka. Strona ofertowa używa Sor
 - Sprawdź karty również pod `#testy`, `#ior`, `#pet`, `#pozostale` i `#stomatologia`. Można je rozwinąć klawiszem Enter lub spacją.
 - Na zamkniętej karcie naciśnij kolejno Enter, Tab, Enter. Strona powinna przewinąć się do formularza, a adres powinien kończyć się na `#kontakt`.
 - Na wąskim ekranie sprawdź menu po przewinięciu strony i zamknięcie klawiszem Escape. Przy włączonym ograniczeniu ruchu treść powinna być widoczna bez animacji i płynnego przewijania.
+- W sekcji FAQ rozwiń pytanie klawiszem Enter. Przycisk na karcie usługi powinien otworzyć formularz z wybranym rodzajem zapytania. Przy telefonie i e-mailu sprawdź kopiowanie oraz krótkie powiadomienie.
 
 ## Grafika
 

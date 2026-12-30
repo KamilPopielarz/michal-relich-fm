@@ -104,7 +104,7 @@
                 <li>Porównanie parametrów aparatu ze specyfikacją</li>
                 <li>Dokument z wynikami do akt pracowni</li>
               </ul>
-              <a href="#kontakt">Zapytaj o termin testów RTG</a>
+              <a href="#kontakt" data-topic="Testy aparatów RTG">Zapytaj o termin testów RTG</a>
             </div>
           </details>
           <details class="service reveal" id="ior">
@@ -130,7 +130,7 @@
                 <li>Dokumentacja i zezwolenia</li>
                 <li>Obecność przy kontroli</li>
               </ul>
-              <a href="#kontakt">Zapytaj o stały nadzór IOR</a>
+              <a href="#kontakt" data-topic="Nadzór IOR typ R lub IOR-3">Zapytaj o stały nadzór IOR</a>
             </div>
           </details>
           <details class="service reveal" id="pet">
@@ -160,7 +160,7 @@
                 <li>Procedury badań</li>
                 <li>Kontrola jakości aparatury</li>
               </ul>
-              <a href="#kontakt">Poproś o wycenę testów PET lub SPECT</a>
+              <a href="#kontakt" data-topic="PET i SPECT">Poproś o wycenę testów PET lub SPECT</a>
             </div>
           </details>
           <details class="service reveal" id="szkolenia">
@@ -186,7 +186,7 @@
                 <li>Badania dzieci i kobiet w ciąży</li>
                 <li>Poziomy referencyjne i dokumentacja</li>
               </ul>
-              <a href="#kontakt">Ustal temat i termin szkolenia</a>
+              <a href="#kontakt" data-topic="Szkolenie — rezonans lub ochrona pacjenta">Ustal temat i termin szkolenia</a>
             </div>
           </details>
           <details class="service reveal" id="pozostale">
@@ -203,7 +203,7 @@
                 <li>Stały nadzór fizyka medycznego, IOR typ R i IOR-3</li>
                 <li>Procedury radiologiczne</li>
               </ul>
-              <a href="#kontakt">Omów zakres dokumentacji</a>
+              <a href="#kontakt" data-topic="Osłony i dokumentacja">Omów zakres dokumentacji</a>
             </div>
           </details>
           <details class="service reveal" id="stomatologia">
@@ -223,7 +223,7 @@
                 <li>Stały nadzór fizyka medycznego i IOR</li>
                 <li>Procedury radiologiczne</li>
               </ul>
-              <a href="#kontakt">Poproś o wycenę dla gabinetu</a>
+              <a href="#kontakt" data-topic="Stomatologia — testy i nadzór">Poproś o wycenę dla gabinetu</a>
             </div>
           </details>
         </div>
@@ -315,35 +315,35 @@
           <h2>Co warto wiedzieć przed wyceną?</h2>
         </div>
         <div class="questions">
-          <article class="reveal">
-            <h3>Co podać, żeby otrzymać wycenę?</h3>
+          <details class="faq-item reveal">
+            <summary><h3>Co podać, żeby otrzymać wycenę?</h3></summary>
             <p>Podaj miejscowość, liczbę i rodzaj aparatów oraz planowany termin. Jeśli znasz model urządzenia, dopisz go.
               Przy szkoleniu wystarczy na początek temat i informacja, kto weźmie w nim udział.</p>
-          </article>
-          <article class="reveal">
-            <h3>Czym różnią się testy podstawowe od akceptacyjnych?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Czym różnią się testy podstawowe od akceptacyjnych?</h3></summary>
             <p>Testy podstawowe służą do bieżącej kontroli aparatu. Przy odbiorze nowego lub wymienionego urządzenia
               wykonuję testy akceptacyjne: porównuję parametry ze specyfikacją i przygotowuję dokument do akt pracowni.</p>
-          </article>
-          <article class="reveal">
-            <h3>Czy mogę zamówić same testy bez stałego nadzoru?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Czy mogę zamówić same testy bez stałego nadzoru?</h3></summary>
             <p>Tak. Możesz zlecić jednorazowe testy albo wybrać stałą współpracę z fizykiem medycznym lub inspektorem ochrony radiologicznej.</p>
-          </article>
-          <article class="reveal">
-            <h3>O jaki rodzaj nadzoru IOR zapytać?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>O jaki rodzaj nadzoru IOR zapytać?</h3></summary>
             <p>W przypadku aparatów RTG zapytaj o IOR typ R, a w pracowni medycyny nuklearnej o IOR-3.
               Jeśli nie wiesz, który zakres wybrać, opisz wykorzystywane urządzenia lub źródła promieniowania.</p>
-          </article>
-          <article class="reveal">
-            <h3>Wymieniam aparat RTG w gabinecie stomatologicznym. Co mogę zlecić?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Wymieniam aparat RTG w gabinecie stomatologicznym. Co mogę zlecić?</h3></summary>
             <p>Przy odbiorze aparatu mogę wykonać testy akceptacyjne. Możemy też uwzględnić w wycenie projekt osłon,
               dokumentację do zezwolenia i procedury radiologiczne.</p>
-          </article>
-          <article class="reveal">
-            <h3>Czy szkolenie MR może dotyczyć konkretnego aparatu?</h3>
+          </details>
+          <details class="faq-item reveal">
+            <summary><h3>Czy szkolenie MR może dotyczyć konkretnego aparatu?</h3></summary>
             <p>Tak. Prowadzę szkolenia przy konsolach aparatów różnych producentów. Podaj model i wybierz temat,
               np. protokoły badań serca, spektroskopię lub fMRI.</p>
-          </article>
+          </details>
         </div>
       </section>
 
@@ -356,11 +356,17 @@
             <ul class="mt-7 grid gap-4">
               <li class="grid gap-1">
                 <span class="text-[0.78rem] font-semibold tracking-[0.08em] text-muted uppercase">Telefon</span>
-                <a class="text-[1.35rem] font-semibold text-ink no-underline hover:text-teal" href="tel:+48571237970">+48 571 237 970</a>
+                <div class="contact-line">
+                  <a class="text-[1.35rem] font-semibold text-ink no-underline hover:text-teal" href="tel:+48571237970">+48 571 237 970</a>
+                  <button class="copy" type="button" data-copy="+48 571 237 970" data-copied="Skopiowano numer telefonu.">Kopiuj numer</button>
+                </div>
               </li>
               <li class="grid gap-1">
                 <span class="text-[0.78rem] font-semibold tracking-[0.08em] text-muted uppercase">E-mail</span>
-                <a class="text-[1.15rem] font-semibold wrap-anywhere text-ink no-underline hover:text-teal" href="mailto:biuro.relich@gmail.com">biuro.relich@gmail.com</a>
+                <div class="contact-line">
+                  <a class="text-[1.15rem] font-semibold wrap-anywhere text-ink no-underline hover:text-teal" href="mailto:biuro.relich@gmail.com">biuro.relich@gmail.com</a>
+                  <button class="copy" type="button" data-copy="biuro.relich@gmail.com" data-copied="Skopiowano adres e-mail.">Kopiuj e-mail</button>
+                </div>
               </li>
             </ul>
           </div>
@@ -373,39 +379,41 @@
               </label>
             </div>
             <div>
-              <p class="mb-2 text-[0.88rem] font-medium text-ink-soft" id="topic-label">Czego dotyczy zapytanie?</p>
+              <p class="mb-2 text-[0.88rem] font-medium text-ink-soft" id="topic-label">Czego dotyczy zapytanie? <span class="font-normal text-muted">(opcjonalnie)</span></p>
+              <input type="hidden" name="topic" />
               <div class="flex flex-wrap gap-2" role="group" aria-labelledby="topic-label">
                 <button class="topic" type="button" data-topic="Testy aparatów RTG" aria-pressed="false">Testy RTG</button>
                 <button class="topic" type="button" data-topic="Nadzór IOR typ R lub IOR-3" aria-pressed="false">IOR</button>
                 <button class="topic" type="button" data-topic="PET i SPECT" aria-pressed="false">PET i SPECT</button>
                 <button class="topic" type="button" data-topic="Szkolenie — rezonans lub ochrona pacjenta" aria-pressed="false">Szkolenia</button>
                 <button class="topic" type="button" data-topic="Stały nadzór FM / IOR" aria-pressed="false">Stały nadzór</button>
+                <button class="topic" type="button" data-topic="Osłony i dokumentacja" aria-pressed="false">Osłony i dokumentacja</button>
                 <button class="topic" type="button" data-topic="Stomatologia — testy i nadzór" aria-pressed="false">Stomatologia</button>
               </div>
             </div>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               Imię i nazwisko
-              <input type="text" name="name" autocomplete="name" required />
+              <input type="text" name="name" autocomplete="name" maxlength="120" required />
               <span class="field-error"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               E-mail
-              <input type="email" name="email" autocomplete="email" required />
+              <input type="email" name="email" autocomplete="email" maxlength="160" required />
               <span class="field-error"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               <span>Telefon <span class="font-normal text-muted">(opcjonalnie)</span></span>
-              <input type="tel" name="phone" autocomplete="tel" />
+              <input type="tel" name="phone" autocomplete="tel" maxlength="40" />
               <span class="field-error"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
-              Placówka lub temat zapytania
-              <input type="text" name="subject" autocomplete="organization" />
+              <span>Nazwa placówki <span class="font-normal text-muted">(opcjonalnie)</span></span>
+              <input type="text" name="facility" autocomplete="organization" maxlength="160" />
               <span class="field-error"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               Wiadomość
-              <textarea name="message" rows="4" required placeholder="Np. Gdańsk, gabinet stomatologiczny. W maju wymieniamy aparat RTG. Proszę o wycenę testów przy odbiorze."></textarea>
+              <textarea name="message" rows="4" maxlength="4000" required placeholder="Np. Gdańsk, gabinet stomatologiczny. W maju wymieniamy aparat RTG. Proszę o wycenę testów przy odbiorze."></textarea>
               <span class="text-xs font-normal text-muted">Nie wpisuj danych pacjentów.</span>
               <span class="field-error"></span>
             </label>
@@ -433,6 +441,7 @@
       <p class="m-0 text-[0.88rem] text-ink-soft sm:col-span-2">© 2026 Michał Relich Fizyk Medyczny</p>
     </footer>
 
+    <p class="toast" id="toast" role="status" aria-live="polite" hidden></p>
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>

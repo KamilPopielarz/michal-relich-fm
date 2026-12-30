@@ -22,6 +22,7 @@ test("payload bierze access_key ze zmiennej środowiska, nie ze stałej w repozy
     assert.equal(payload.subject, "Zapytanie ze strony — Anna Nowak — Testy RTG");
     assert.equal(payload.botcheck, "");
     assert.match(payload.message, /Anna Nowak/);
+    assert.match(payload.message, /Placówka: Testy RTG/);
     assert.match(tematMaila({ name: "Jan", subject: "" }), /^Zapytanie ze strony — Jan$/);
 
     const zrodla = ["src/kontakt.js", "src/main.js", "index.html", "worker/index.js", "README.md"]
@@ -40,4 +41,16 @@ test("bez klucza ze środowiska payload nie powstaje", () => {
   assert.equal(payloadZapytania(fields, ""), null);
   assert.equal(payloadZapytania(fields, "   "), null);
   assert.equal(payloadZapytania({ ...fields, email: "nie-email" }, "klucz"), null);
+});
+
+test("rodzaj usługi i nazwa placówki trafiają do treści maila", () => {
+  const payload = payloadZapytania({
+    ...fields,
+    subject: "",
+    topic: "Stomatologia — testy i nadzór",
+    facility: "Gabinet w Gdańsku",
+  }, "klucz");
+  assert.equal(payload.subject, "Zapytanie ze strony — Anna Nowak — Stomatologia — testy i nadzór — Gabinet w Gdańsku");
+  assert.match(payload.message, /Rodzaj usługi: Stomatologia — testy i nadzór/);
+  assert.match(payload.message, /Placówka: Gabinet w Gdańsku/);
 });
