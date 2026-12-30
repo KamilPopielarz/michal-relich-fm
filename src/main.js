@@ -1,4 +1,5 @@
 import { ADRES_WYSYLKI, KOMUNIKAT_BEZ_WYSYLKI, payloadZapytania } from "./kontakt.js";
+import "./theme.js";
 
 const header = document.querySelector(".site-header");
 const toggle = document.querySelector(".nav-toggle");
