@@ -6,15 +6,50 @@
     <title>Michał Relich — Fizyk Medyczny i IOR typ R</title>
     <meta
       name="description"
+      content="Fizyk medyczny i Inspektor Ochrony Radiologicznej typ R. Testy aparatów RTG, nadzór IOR, szkolenia z rezonansu i ochrony radiologicznej pacjenta. Dojazd do placówek w całej Polsce."
+    />
+    <link rel="canonical" href="https://mrelich.com/" />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Michał Relich Fizyk Medyczny" />
+    <meta property="og:title" content="Michał Relich — Fizyk Medyczny i IOR typ R" />
+    <meta
+      property="og:description"
       content="Fizyk medyczny i Inspektor Ochrony Radiologicznej typ R. Testy aparatów RTG, nadzór IOR, szkolenia z rezonansu i ochrony radiologicznej pacjenta."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
+    <meta property="og:url" content="https://mrelich.com/" />
+    <meta property="og:image" content="https://mrelich.com/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Michał Relich, fizyk medyczny i IOR typ R" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Michał Relich — Fizyk Medyczny i IOR typ R" />
+    <meta
+      name="twitter:description"
+      content="Fizyk medyczny i Inspektor Ochrony Radiologicznej typ R. Testy aparatów RTG, nadzór IOR, szkolenia z rezonansu i ochrony radiologicznej pacjenta."
     />
+    <meta name="twitter:image" content="https://mrelich.com/og.png" />
+    <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/sora-latin-ext.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "Michał Relich Fizyk Medyczny",
+        "url": "https://mrelich.com/",
+        "image": "https://mrelich.com/og.png",
+        "telephone": "+48571237970",
+        "email": "biuro.relich@gmail.com",
+        "taxID": "9581724594",
+        "areaServed": {
+          "@type": "Country",
+          "name": "Polska"
+        },
+        "description": "Fizyk medyczny i Inspektor Ochrony Radiologicznej typ R. Testy aparatów RTG, nadzór IOR, szkolenia z rezonansu i ochrony radiologicznej pacjenta."
+      }
+    </script>
     <script>
       try {
         const theme = localStorage.getItem("mrelich-theme");
@@ -24,6 +59,7 @@
     <link rel="stylesheet" href="/src/site.css" />
   </head>
   <body>
+    <a class="skip-link" href="#top">Przejdź do treści</a>
     <canvas id="starfield" aria-hidden="true"></canvas>
     <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -33,7 +69,10 @@
     <header class="site-header">
       <div class="container-wide header-inner">
         <a class="brand" href="#top">
-          <img src="/logo-dawkomierz.png" alt="" width="92" height="40" />
+          <picture>
+            <source srcset="/logo-dawkomierz.webp" type="image/webp" />
+            <img src="/logo-dawkomierz.png" alt="" width="92" height="40" decoding="async" />
+          </picture>
           <span>Michał Relich<small>Fizyk Medyczny</small></span>
         </a>
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Otwórz menu">
@@ -71,7 +110,7 @@
       </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <section class="hero">
         <div class="container-wide hero-layout">
           <div class="hero-content">
@@ -435,6 +474,7 @@
               <strong class="map-tip__name"></strong>
               <span class="map-tip__text"></span>
             </p>
+            <p class="sr-only" id="map-status" aria-live="polite"></p>
           </div>
         </div>
       </section>
@@ -523,29 +563,29 @@
             </div>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               Imię i nazwisko
-              <input type="text" name="name" autocomplete="name" maxlength="120" required />
-              <span class="field-error"></span>
+              <input type="text" name="name" autocomplete="name" maxlength="120" required aria-describedby="error-name" />
+              <span class="field-error" id="error-name"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               E-mail
-              <input type="email" name="email" autocomplete="email" maxlength="160" required />
-              <span class="field-error"></span>
+              <input type="email" name="email" autocomplete="email" maxlength="160" required aria-describedby="error-email" />
+              <span class="field-error" id="error-email"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               <span>Telefon <span class="font-normal text-muted">(opcjonalnie)</span></span>
-              <input type="tel" name="phone" autocomplete="tel" maxlength="40" />
-              <span class="field-error"></span>
+              <input type="tel" name="phone" autocomplete="tel" maxlength="40" aria-describedby="error-phone" />
+              <span class="field-error" id="error-phone"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               <span>Nazwa placówki <span class="font-normal text-muted">(opcjonalnie)</span></span>
-              <input type="text" name="facility" autocomplete="organization" maxlength="160" />
-              <span class="field-error"></span>
+              <input type="text" name="facility" autocomplete="organization" maxlength="160" aria-describedby="error-facility" />
+              <span class="field-error" id="error-facility"></span>
             </label>
             <label class="grid gap-1.5 text-[0.88rem] font-medium text-ink-soft">
               Wiadomość
-              <textarea name="message" rows="4" maxlength="4000" required placeholder="Np. Gdańsk, gabinet stomatologiczny. W maju wymieniamy aparat RTG. Proszę o wycenę testów przy odbiorze."></textarea>
-              <span class="text-xs font-normal text-muted">Nie wpisuj danych pacjentów.</span>
-              <span class="field-error"></span>
+              <textarea name="message" rows="4" maxlength="4000" required aria-describedby="message-hint error-message" placeholder="Np. Gdańsk, gabinet stomatologiczny. W maju wymieniamy aparat RTG. Proszę o wycenę testów przy odbiorze."></textarea>
+              <span class="text-xs font-normal text-muted" id="message-hint">Nie wpisuj danych pacjentów.</span>
+              <span class="field-error" id="error-message"></span>
             </label>
             <button
               class="button button-primary justify-self-start"

@@ -79,10 +79,15 @@ Vite · Tailwind CSS v4 · JavaScript bez frameworka. Strona ofertowa używa Sor
 - Na wąskim ekranie sprawdź menu po przewinięciu strony i zamknięcie klawiszem Escape. Przy włączonym ograniczeniu ruchu treść powinna być widoczna bez animacji i płynnego przewijania.
 - W sekcji FAQ rozwiń pytanie klawiszem Enter. Przycisk na karcie usługi powinien otworzyć formularz z wybranym rodzajem zapytania. Przy telefonie i e-mailu sprawdź kopiowanie oraz krótkie powiadomienie.
 - Przycisk motywu w nagłówku przełącza wygląd Jasny, Ciemny i Promieniowanie. Wybór zostaje po odświeżeniu. W motywie Promieniowanie widać gwiazdy, a przy ograniczeniu ruchu zostają nieruchome.
+- Na początku strony naciśnij Tab. Pierwszy odnośnik powinien przenieść fokus do treści. Pusty formularz powinien powiązać komunikat błędu z polem. Mapa powinna dać się obsłużyć klawiaturą, a wybrany region powinien zostać odczytany.
+- Pliki `robots.txt` i `sitemap.xml` wskazują stronę główną i wyłączają `/testy` z indeksowania.
 
 ## Grafika
 
 Strona nie używa zdjęć stockowych ani innych obrazów, których Michał nie jest właścicielem.
 
 - Grafika pola pomiarowego w sekcji otwierającej: autorska grafika wektorowa osadzona w stronie, na podstawie `public/pole-pomiarowe.svg`.
+- Logo w nagłówku: `public/logo-dawkomierz.webp` z zapasowym `public/logo-dawkomierz.png`.
+- Grafika udostępniania: `public/og.png`.
+- Krój Sora jest serwowany lokalnie z `public/fonts/`.
 - Mapa: województwa, obrys z [polska-geojson](https://github.com/ppatrzyk/polska-geojson).

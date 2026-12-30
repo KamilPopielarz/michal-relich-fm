@@ -120,6 +120,7 @@ const regions = [...document.querySelectorAll(".voi[data-voi]")];
 const mapTip = document.querySelector("#map-tip");
 const mapTipName = mapTip?.querySelector(".map-tip__name");
 const mapTipText = mapTip?.querySelector(".map-tip__text");
+const mapStatus = document.querySelector("#map-status");
 const mapFrame = document.querySelector("#poland-map");
 
 function placeTip(region) {
@@ -147,14 +148,20 @@ function showRegion(region) {
     ? "Wynagrodzenie jest wyższe ze względu na dojazd."
     : "Usługi są dostępne.";
   mapTip.hidden = false;
+  if (mapStatus) mapStatus.textContent = `${mapTipName.textContent}. ${mapTipText.textContent}`;
+  region.setAttribute("aria-describedby", "map-tip");
   placeTip(region);
 }
 
 function hideRegion(region) {
   if (region && activeRegion !== region) return;
   activeRegion = null;
-  regions.forEach((item) => item.classList.remove("is-on"));
+  regions.forEach((item) => {
+    item.classList.remove("is-on");
+    item.removeAttribute("aria-describedby");
+  });
   if (mapTip) mapTip.hidden = true;
+  if (mapStatus) mapStatus.textContent = "";
 }
 
 regions.forEach((region) => {

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /testy
+Disallow: /testy/
+Disallow: /api/
+
+Sitemap: https://mrelich.com/sitemap.xml
