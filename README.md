@@ -82,5 +82,5 @@ Vite · Tailwind CSS v4 · JavaScript bez frameworka. Strona ofertowa używa Sor
 
 Strona nie używa zdjęć stockowych ani innych obrazów, których Michał nie jest właścicielem.
 
-- Ilustracja skanera w sekcji otwierającej: autorska grafika wektorowa `public/skaner.svg`.
+- Grafika pola pomiarowego w sekcji otwierającej: autorska grafika wektorowa `public/pole-pomiarowe.svg`.
 - Mapa: województwa, obrys z [polska-geojson](https://github.com/ppatrzyk/polska-geojson).

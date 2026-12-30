@@ -211,7 +211,7 @@
     flex: 1;
     align-items: center;
     justify-content: center;
-    gap: clamp(1rem, 2vw, 2rem);
+    gap: clamp(1rem, 1.45vw, 1.5rem);
     margin-left: 1rem;
   }
 
@@ -267,6 +267,12 @@ h1 span {
 .hero-art {
   width: min(100%, 28rem);
   justify-self: center;
+}
+
+.hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @media (width < 26rem) {
@@ -330,12 +336,6 @@ h1 span {
 @media (width >= 40rem) {
   .service summary span {
     min-height: 3lh;
-  }
-}
-
-@media (width >= 76rem) {
-  .service summary span {
-    min-height: 2lh;
   }
 }
 
@@ -488,6 +488,24 @@ h1 span {
 
 .map-tip:not([hidden]) {
   @apply pointer-events-none absolute grid max-w-56 gap-1 rounded-xl bg-ink p-4 text-sm text-white shadow-lg;
+}
+
+/* Questions before requesting a quote */
+.questions {
+  @apply mt-9 grid gap-x-14 gap-y-7 md:grid-cols-2;
+}
+
+.questions article {
+  @apply border-t border-line pt-6;
+}
+
+.questions h3 {
+  @apply text-lg leading-snug;
+}
+
+.questions p {
+  @apply mt-2 text-[.94rem] text-ink-soft;
+  text-wrap: pretty;
 }
 
 /* Contact */
